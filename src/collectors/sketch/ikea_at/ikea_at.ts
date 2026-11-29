@@ -6,7 +6,7 @@ export class IkeaAtCollector extends SketchCollector {
 
     static CONFIG = {
         id: 'ikea_at',
-        name: 'IKEA AT',
+        name: 'Ikea (.at)',
         description: 'i18n.collectors.ikea_at.description',
         version: '0',
         website: 'https://www.ikea.com/at/de/purchases/',
