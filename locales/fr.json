@@ -353,6 +353,8 @@
   "i18n.collectors.all.login.error": "Une erreur est survenue lors de la connexion. Reconnectez le compte pour réessayer.",
   "i18n.collectors.all.missing_param": "Un paramètre requis est manquant. Veuillez créer un nouveau collecteur et supprimer celui-ci.",
   "i18n.collectors.all.no_invoice_for_this_order": "Il n'existe pas de facture pour cette commande",
+  "i18n.collectors.all.number": "Numéro de téléphone",
+  "i18n.collectors.all.number.placeholder": "Numéro de téléphone du compte",
   "i18n.collectors.all.oauth2.timeout": "Aucun code OAuth2 fourni dans le temps imparti. Veuillez réessayer.",
   "i18n.collectors.all.password": "Mot de passe",
   "i18n.collectors.all.password.error": "Mot de passe incorrect",

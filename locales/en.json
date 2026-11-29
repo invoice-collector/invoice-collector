@@ -353,6 +353,8 @@
   "i18n.collectors.all.login.error": "An error occurred during login. Please reconnect the account to try again.",
   "i18n.collectors.all.missing_param": "A required parameter is missing. Please create a new collector and delete this one.",
   "i18n.collectors.all.no_invoice_for_this_order": "There is no invoice for this order",
+  "i18n.collectors.all.number": "Phone number",
+  "i18n.collectors.all.number.placeholder": "Phone number of the account",
   "i18n.collectors.all.oauth2.timeout": "No OAuth2 code provided within the allotted time. Please try again.",
   "i18n.collectors.all.password": "Password",
   "i18n.collectors.all.password.error": "Incorrect password",
