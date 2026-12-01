@@ -366,8 +366,8 @@ export class Customer {
      * @returns An array of new bills created for the missing months.
      */
     async computeMissingBills(): Promise<Bill[]> {
-        // Compute months between now and createdAt
-        const months = utils.getMonthsBetween(this.createdAt, new Date(), true, false);
+        // Compute months between now and createdAt excluding the current month because it is not yet complete
+        const months = utils.getMonthsBetween(this.createdAt, new Date(), false, true);
 
         // Filter months to find the ones that do not have a bill yet
         const missingMonths = months.filter((month) => !this.bills.some((bill) => bill.month === month));
