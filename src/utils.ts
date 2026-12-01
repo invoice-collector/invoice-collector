@@ -729,7 +729,7 @@ export function getMonthsBetween(startTimestamp: number, endDate: Date, excludeF
     const currentDate = new Date(startDate);
 
     // Loop until we reach the end date
-    while (currentDate <= endDate) {
+    while (currentDate.getMonth() <= endDate.getMonth() && currentDate.getFullYear() <= endDate.getFullYear()) {
         // Format as yyyy-mm
         const year = currentDate.getFullYear();
         const month = String(currentDate.getMonth() + 1).padStart(2, '0');
