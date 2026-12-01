@@ -621,15 +621,30 @@ export class PuppeteerDriver extends AbstractDriver<PuppeteerElement> {
      * @inheritdoc
      */
     async click(x: number, y: number, {
+        timeout = AbstractDriver.DEFAULT_TIMEOUT,
         delay = AbstractDriver.DEFAULT_DELAY,
+        navigation = true,
+        mouseHover = false,
+        download = false,
     } = {}): Promise<void> {
         if (x < 1 && y < 1) {
             const viewport = this.page?.viewport();
             x = Math.floor(x * (viewport?.width || AbstractDriver.VIEWPORT_WIDTH));
             y = Math.floor(y * (viewport?.height || AbstractDriver.VIEWPORT_HEIGHT));
         }
+        if(mouseHover) {
+            await this.page?.mouse.move(x, y);
+            await utils.delay(delay);
+        }
         await this.page?.mouse.click(x, y);
-        await utils.delay(delay);
+        if(download) {
+            await this.waitForFileToDownload({ raiseException: false, clean: false });
+        } else {
+            await utils.delay(delay);
+            if(navigation === true) {
+                await this.waitForNavigation({timeout: timeout});
+            }
+        }
     }
 
     /**

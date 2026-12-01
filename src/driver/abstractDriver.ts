@@ -295,10 +295,20 @@ export abstract class AbstractDriver<E extends AbstractElement<any> = AbstractEl
      * Clicks the mouse at the given page coordinates.
      * @param x The horizontal coordinate to click at in absolute or relative terms.
      * @param y The vertical coordinate to click at in absolute or relative terms.
+     * @param options.raiseException If true, throws when the click fails.
+     * @param options.timeout Maximum time to wait for the click to succeed, in milliseconds.
      * @param options.delay Delay applied after the click, in milliseconds.
+     * @param options.navigation If true, waits for a navigation to complete after the click.
+     * @param options.mouseHover If true, hovers the mouse over the element before clicking.
+     * @param options.download If true, waits for a download to complete after the click.
      */
     abstract click(x: number, y: number, options?: {
+        raiseException?: boolean,
+        timeout?: number,
         delay?: number,
+        navigation?: boolean,
+        mouseHover?: boolean | string,
+        download?: boolean,
     }): Promise<void>;
 
     /**
