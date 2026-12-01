@@ -402,8 +402,14 @@ export class ExtensionDriver extends AbstractDriver<ExtensionElement> {
     /**
      * @inheritdoc
      */
-    async click(x: number, y: number, options: { delay?: number } = {}): Promise<void> {
-        await this.request('input.click', this.pageParams({ x, y, delay: options.delay ?? AbstractDriver.DEFAULT_DELAY }));
+    async click(x: number, y: number, {
+        timeout = AbstractDriver.DEFAULT_TIMEOUT,
+        delay = AbstractDriver.DEFAULT_DELAY,
+        navigation = true,
+        mouseHover = false,
+        download = false,
+    } = {}): Promise<void> {
+        await this.request('input.click', this.pageParams({ x, y, timeout, delay, navigation, mouseHover, download }));
     }
 
     /**
