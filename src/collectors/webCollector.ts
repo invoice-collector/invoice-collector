@@ -39,7 +39,7 @@ export abstract class WebCollector extends V2Collector<WebConfig> {
             state: config.state || CollectorState.ACTIVE,
             loadImages: config.loadImages === undefined ? false : config.loadImages,
             autoLogin: config.autoLogin || {
-                cookieNames: [],                // Take all cookies by default
+                cookieNames: [],                 // Take all cookies by default
                 localStorageKeys: undefined,     // Take no localStorage by default
             },
             authenticationMethod: config.authenticationMethod || CollectorAuthenticationMethod.ALL,
