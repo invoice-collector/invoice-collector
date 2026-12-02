@@ -13,7 +13,7 @@ export class OvhCollector extends ApiCollector {
         name: 'OVH',
         description: 'i18n.collectors.ovh.description',
         instructions: 'i18n.collectors.ovh.instructions',
-        version: '3',
+        version: '4',
         website: 'https://www.ovh.com',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Logo_OVH.svg',
         type: CollectorType.API,
