@@ -1,10 +1,11 @@
 import { LinearWebCollector } from '../../linearWebCollector';
 import { MoteurimmoSelectors } from './selectors';
-import { CollectorCaptcha, CollectorType, Invoice, CollectorAuthenticationMethod, CollectorState } from '../../abstractCollector';
+import { CollectorCaptcha, CollectorType, CollectorAuthenticationMethod, CollectorState } from '../../abstractCollector';
 import { WebSocketServer } from '../../../websocket/webSocketServer';
 import * as utils from '../../../utils';
 import { AbstractDriver } from '../../../driver/abstractDriver';
 import { AbstractElement } from '../../../driver/abstractElement';
+import { WebInvoice } from '../../webCollector';
 
 /**
  * Payments are listed in a table, each row carrying a direct PDF link. The
@@ -18,7 +19,7 @@ export class MoteurimmoCollector extends LinearWebCollector {
         id: "moteurimmo",
         name: "MoteurImmo",
         description: "i18n.collectors.moteurimmo.description",
-        version: "1",
+        version: "2",
         website: "https://moteurimmo.fr",
         logo: "https://moteurimmo.fr/images/logo/brand-colored.png",
         type: CollectorType.WEB,
@@ -142,7 +143,7 @@ export class MoteurimmoCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null> {
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null> {
         // A payment row does not always carry an invoice
         const downloadButton = await element.getElement(MoteurimmoSelectors.LINK_INVOICE, { raiseException: false });
         if (downloadButton === null) {
@@ -169,14 +170,15 @@ export class MoteurimmoCollector extends LinearWebCollector {
             timestamp: utils.timestampFromString(day[0], "dd/MM/yyyy", 'fr'),
             amount: (amount || '').trim(),
             link,
-            downloadButton
+            downloadButton,
+            metadata: {}
         };
     }
 
     /**
      * @inheritdoc
      */
-    async download(driver: AbstractDriver, invoice: Invoice): Promise<string[]> {
+    async download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]> {
         // The link carries the `download` attribute: the click downloads
         // without navigating, which preserves the handles of the next rows.
         await invoice.downloadButton.leftClick({ navigation: false });

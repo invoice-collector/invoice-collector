@@ -1,9 +1,9 @@
-import { Invoice, CompleteInvoice } from './abstractCollector';
+import { WebInvoice } from './webCollector';
 import { AbstractDriver } from '../driver/abstractDriver';
 import { AbstractElement } from '../driver/abstractElement';
 import { AuthenticationError, CollectorError, DisconnectedError, LoggableError, NoInvoiceFoundError, PartialCollectError } from '../error';
 import { ProxyFactory } from '../proxy/proxyFactory';
-import { Location, Proxy } from '../proxy/abstractProxy';
+import { Location } from '../proxy/abstractProxy';
 import { Params, Secret } from '../model/secret';
 import { TwofaPromise } from '../tasks/collect/twofaPromise';
 import { State } from '../model/state';
@@ -12,6 +12,7 @@ import { WebSocketServer } from '../websocket/webSocketServer';
 import { CollectorMemory } from '../model/collectorMemory';
 import { WebCollector } from './webCollector';
 import { Credential } from '../model/credential';
+import { CompleteInvoice } from './abstractCollector';
 
 export enum DocumentStrategy {
     SPLIT = 'split',
@@ -249,7 +250,7 @@ export abstract class LinearWebCollector extends WebCollector {
                     // For each invoice element
                     for (const element of invoiceElements) {
                         // Get invoice data
-                        let invoice: Invoice | null = await this.data(driver, element);
+                        let invoice: WebInvoice | null = await this.data(driver, element);
 
                         // Ignore if null
                         if (invoice === null) {
@@ -262,7 +263,7 @@ export abstract class LinearWebCollector extends WebCollector {
                             timestamp: invoice.timestamp,
                             amount: invoice.amount?.trim(),
                             link: invoice.link?.trim(),
-                            metadata: invoice.metadata || {},
+                            metadata: invoice.metadata,
                             downloadButton: invoice.downloadButton || {},
                         };
 
@@ -300,7 +301,6 @@ export abstract class LinearWebCollector extends WebCollector {
                                             hash: utils.hash_string(document, 'md5'),
                                             collected_timestamp: Date.now(),
                                             requested: false,
-                                            metadata: invoice.metadata || {},
                                         });
                                     }
                                 }
@@ -337,8 +337,6 @@ export abstract class LinearWebCollector extends WebCollector {
                                     hash: null,
                                     collected_timestamp: null,
                                     requested: false,
-                                    downloadButton: null,
-                                    metadata: {},
                                 });
                             }
                         }
@@ -467,7 +465,7 @@ export abstract class LinearWebCollector extends WebCollector {
      * @param element The invoice element from which to extract the data.
      * @returns The extracted invoice data, or `null` if the invoice collection must be canceled.
      */
-    abstract data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null>;
+    abstract data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null>;
 
     /**
      * Downloads the files associated with a specific invoice.
@@ -475,5 +473,5 @@ export abstract class LinearWebCollector extends WebCollector {
      * @param invoice The invoice for which to download the files.
      * @returns An array of file paths for the downloaded files.
      */
-    abstract download(driver: AbstractDriver, invoice: Invoice): Promise<string[]>;
+    abstract download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]>;
 }

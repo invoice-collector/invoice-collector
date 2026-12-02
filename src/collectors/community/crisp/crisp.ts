@@ -2,9 +2,10 @@ import { LinearWebCollector } from '../../linearWebCollector';
 import { CrispSelectors } from './selectors';
 import { AbstractDriver } from '../../../driver/abstractDriver';
 import { AbstractElement } from '../../../driver/abstractElement';
-import { CollectorCaptcha, CollectorType, Invoice, CollectorAuthenticationMethod, CollectorState } from '../../abstractCollector';
+import { CollectorCaptcha, CollectorType, CollectorAuthenticationMethod, CollectorState } from '../../abstractCollector';
 import { WebSocketServer } from '../../../websocket/webSocketServer';
 import * as utils from '../../../utils';
+import { WebInvoice } from '../../webCollector';
 
 export class CrispCollector extends LinearWebCollector {
 
@@ -12,7 +13,7 @@ export class CrispCollector extends LinearWebCollector {
         id: "crisp",
         name: "Crisp",
         description: "i18n.collectors.crisp.description",
-        version: "1",
+        version: "2",
         website: "https://crisp.chat",
         logo: "https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/119879.jpg",
         type: CollectorType.WEB,
@@ -113,7 +114,7 @@ export class CrispCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null> {
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null> {
         const date = await element.getAttribute(CrispSelectors.CONTAINER_INVOICE_DATE, "textContent");
 
         // Ignore the rows that do not carry a period label
@@ -131,14 +132,15 @@ export class CrispCollector extends LinearWebCollector {
             timestamp: timestamp,
             amount: amount,
             link: driver.url(),
-            downloadButton: downloadButton
+            downloadButton: downloadButton,
+            metadata: {}
         };
     }
 
     /**
      * @inheritdoc
      */
-    async download(driver: AbstractDriver, invoice: Invoice): Promise<string[]> {
+    async download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]> {
         // The download button has no href, it triggers the download in
         // JavaScript: the file has to be read back from the download folder.
         await invoice.downloadButton.leftClick();

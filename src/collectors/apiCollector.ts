@@ -1,12 +1,12 @@
 import axios, { AxiosInstance } from 'axios';
-import { Invoice, DownloadedInvoice, CompleteInvoice, CollectorType, CollectorState, Config } from './abstractCollector';
-import { V1Collector } from './v1Collector';
+import { Invoice, CompleteInvoice, CollectorType, CollectorState, Config, DownloadedInvoice } from './abstractCollector';
+import { V2Collector } from './v2Collector';
 import { CollectorError, LoggableError, UnfinishedCollectorError } from '../error';
-import { Location } from '../proxy/abstractProxy';
 import { Params, Secret } from '../model/secret';
 import { State } from '../model/state';
 import * as utils from '../utils';
 import { WebSocketServer } from '../websocket/webSocketServer';
+import { ModelInvoice } from '../model/credential';
 
 
 export type ApiConfig = Config & {
@@ -14,7 +14,11 @@ export type ApiConfig = Config & {
     baseUrl: string
 }
 
-export abstract class ApiCollector extends V1Collector<ApiConfig> {
+export type ApiInvoice = Invoice;
+
+export type DownloadedApiInvoice = ApiInvoice & DownloadedInvoice;
+
+export abstract class ApiCollector extends V2Collector<ApiConfig> {
 
     instance: AxiosInstance | null;
 
@@ -27,14 +31,20 @@ export abstract class ApiCollector extends V1Collector<ApiConfig> {
             ...config,
             type: CollectorType.API,
             state: config.state || CollectorState.ACTIVE,
-    });
+        });
         this.instance = null;
     }
 
     /**
      * @inheritdoc
      */
-    async _collect(state: State, webSocketServer: WebSocketServer | undefined, secret: Secret, location: Location | null): Promise<Invoice[]> {
+    async _collect(
+        state: State,
+        webSocketServer: WebSocketServer | undefined,
+        secret: Secret,
+        download_from_timestamp: number,
+        previousInvoices: ModelInvoice[],
+    ): Promise<CompleteInvoice[]> {
         console.log('API Collector, do not use proxy');
 
         // Initialise axios instance
@@ -56,7 +66,40 @@ export abstract class ApiCollector extends V1Collector<ApiConfig> {
                 throw new UnfinishedCollectorError(this);
             }
 
-            return invoices;
+            const uniqueInvoices = invoices.filter((invoice, index, all) =>
+                index === all.findIndex((other) => other.id === invoice.id),
+            );
+            const previousInvoiceIds = new Set(previousInvoices.map((invoice) => invoice.id));
+            const newInvoices = uniqueInvoices.filter((invoice) => !previousInvoiceIds.has(invoice.id));
+            const completeInvoices: CompleteInvoice[] = [];
+
+            if (newInvoices.length > 0) {
+                state.update(State._6_DOWNLOADING);
+                webSocketServer?.sendState(State._6_DOWNLOADING);
+
+                for (const invoice of newInvoices) {
+                    if (download_from_timestamp <= invoice.timestamp) {
+                        const completeInvoice = await this._download(invoice);
+                        console.log(`Invoice ${invoice.id} successfully downloaded`);
+                        completeInvoices.push(completeInvoice);
+                    }
+                    else {
+                        completeInvoices.push({
+                            ...invoice,
+                            data: null,
+                            mimetype: null,
+                            hash: null,
+                            collected_timestamp: null,
+                            requested: false,
+                        });
+                    }
+                }
+                completeInvoices.sort((a, b) => a.timestamp - b.timestamp);
+            }
+            else {
+                console.log(`Found ${uniqueInvoices.length} invoices but none are new`);
+            }
+            return completeInvoices;
         } catch (error) {
             // Get url
             const url = this.instance?.defaults.baseURL || '';
@@ -81,7 +124,7 @@ export abstract class ApiCollector extends V1Collector<ApiConfig> {
 
     /**
      * @inheritdoc */
-    async _download(invoice: Invoice): Promise<CompleteInvoice> {
+    async _download(invoice: ApiInvoice): Promise<CompleteInvoice> {
         if (!this.instance) {
             throw new Error('Instance is not initialized.');
         }
@@ -115,7 +158,6 @@ export abstract class ApiCollector extends V1Collector<ApiConfig> {
                 hash: utils.hash_string(data, 'md5'),
                 collected_timestamp: Date.now(),
                 requested: false,
-                metadata: downloadedInvoice.metadata || {},
             };
         } catch (error) {
             // Get url
@@ -147,12 +189,12 @@ export abstract class ApiCollector extends V1Collector<ApiConfig> {
      * @param webSocketServer The WebSocket server instance for real-time communication, or undefined if not available.
      * @param params The parameters required for the collection process.
      */
-    abstract collect(instance: AxiosInstance, webSocketServer: WebSocketServer | undefined, params: Params): Promise<Invoice[] | void>;
+    abstract collect(instance: AxiosInstance, webSocketServer: WebSocketServer | undefined, params: Params): Promise<ApiInvoice[] | void>;
     
     /**
      * Downloads a specific invoice from the API collector.
      * @param instance The Axios instance for making API requests.
      * @param invoice The invoice to be downloaded.
      */
-    abstract download(instance: AxiosInstance, invoice: Invoice): Promise<DownloadedInvoice>;
+    abstract download(instance: AxiosInstance, invoice: ApiInvoice): Promise<DownloadedApiInvoice>;
 }

@@ -1,9 +1,10 @@
 import { OpenaiSelectors } from './selectors';
 import { AbstractDriver } from '../../../../driver/abstractDriver';
 import { AbstractElement } from '../../../../driver/abstractElement';
-import { CollectorCaptcha, CollectorType, Invoice, CollectorAuthenticationMethod, CollectorState } from '../../../abstractCollector';
+import { CollectorCaptcha, CollectorType, CollectorAuthenticationMethod, CollectorState } from '../../../abstractCollector';
 import * as utils from '../../../../utils';
 import { OpenaiCommonCollector } from '../openai_common/openaiCommon';
+import { WebInvoice } from '../../../webCollector';
 
 export class OpenaiApiCollector extends OpenaiCommonCollector {
 
@@ -11,7 +12,7 @@ export class OpenaiApiCollector extends OpenaiCommonCollector {
         id: 'openai_api',
         name: 'OpenAI (API)',
         description: 'i18n.collectors.openai_api.description',
-        version: '21',
+        version: '22',
         website: 'https://openai.com',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/6/66/OpenAI_logo_2025_(symbol).svg',
         type: CollectorType.WEB,
@@ -81,7 +82,7 @@ export class OpenaiApiCollector extends OpenaiCommonCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null> {
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null> {
         // Get url before map
         const link = driver.url();
 
@@ -106,6 +107,7 @@ export class OpenaiApiCollector extends OpenaiCommonCollector {
             link,
             amount,
             downloadButton: viewInvoice,
+            metadata: {}
         };
     }
 }

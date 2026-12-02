@@ -2,10 +2,11 @@ import { LinearWebCollector } from '../../linearWebCollector';
 import { CarrefourSelectors } from './selectors';
 import { AbstractDriver } from '../../../driver/abstractDriver';
 import { AbstractElement } from '../../../driver/abstractElement';
-import { CollectorCaptcha, CollectorType, Invoice, CollectorAuthenticationMethod, CollectorState } from '../../abstractCollector';
+import { CollectorCaptcha, CollectorType, CollectorAuthenticationMethod, CollectorState } from '../../abstractCollector';
 import { TwofaPromise } from '../../../tasks/collect/twofaPromise';
 import { WebSocketServer } from '../../../websocket/webSocketServer';
 import { Params } from '../../../model/secret';
+import { WebInvoice } from '../../webCollector';
 
 export class CarrefourCollector extends LinearWebCollector {
 
@@ -13,7 +14,7 @@ export class CarrefourCollector extends LinearWebCollector {
         id: 'carrefour',
         name: 'Carrefour',
         description: 'i18n.collectors.carrefour.description',
-        version: '16',
+        version: '17',
         website: 'https://www.carrefour.fr',
         logo: 'https://upload.wikimedia.org/wikipedia/fr/3/3b/Logo_Carrefour.svg',
         type: CollectorType.WEB,
@@ -161,7 +162,7 @@ export class CarrefourCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null> {
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null> {
         const downloadButton = await element.getElement(CarrefourSelectors.CONTAINER_LINK);
         const order_link = await element.getAttribute(CarrefourSelectors.CONTAINER_LINK, 'href');
         const date = await element.getAttribute(CarrefourSelectors.CONTAINER_ORDER_DATE, 'textContent');
@@ -185,13 +186,14 @@ export class CarrefourCollector extends LinearWebCollector {
             timestamp,
             amount,
             downloadButton,
+            metadata: {}
         };
     }
 
     /**
      * @inheritdoc
      */
-    async download(driver: AbstractDriver, invoice: Invoice): Promise<string[]> {
+    async download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]> {
         return [await this.download_link(driver, invoice.link)];
     }
 }

@@ -15,6 +15,7 @@ import { DatabaseFactory } from './database/databaseFactory';
 export const DEBUG_ENABLED = getEnvVar('ENV', 'prod') === 'debug';
 export const PORT = getEnvVar('PORT');
 export const BACKEND_URI = DEBUG_ENABLED ? `http://localhost:${PORT}` : 'https://api.invoice-collector.com';
+export const REDIRECT_URI = `${BACKEND_URI}/api/v1/oauth2`;
 export const IS_SELF_HOSTED = getEnvVar('IS_SELF_HOSTED', 'true').toLowerCase() === 'true';
 
 /* PRIVATE CONSTANTS */

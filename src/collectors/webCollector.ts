@@ -1,10 +1,11 @@
-import { CollectorType, CollectorCaptcha, CollectorState, Config, CollectorAuthenticationMethod } from './abstractCollector';
+import { CollectorType, CollectorCaptcha, CollectorState, Config, CollectorAuthenticationMethod, Invoice, DownloadedInvoice } from './abstractCollector';
 import { AbstractDriver } from '../driver/abstractDriver';
 import { V2Collector } from './v2Collector';
 import { WebSocketServer } from '../websocket/webSocketServer';
 import { DisconnectedError, LoggableError, RemoveError } from '../error';
 import { MessageClickResponse, MessageKeydownResponse, MessageResizeResponse, MessageTextResponse } from '../websocket/message';
 import { Secret } from '../model/secret';
+import { AbstractElement } from '../driver/abstractElement';
 
 export type WebConfig = Config & {
     loginUrl: string,
@@ -20,6 +21,12 @@ export type WebConfig = Config & {
     },
     authenticationMethod: CollectorAuthenticationMethod
 }
+
+export type WebInvoice = Invoice & {
+    downloadButton: AbstractElement,
+};
+
+export type DownloadedWebInvoice = WebInvoice & DownloadedInvoice;
 
 export abstract class WebCollector extends V2Collector<WebConfig> {
 

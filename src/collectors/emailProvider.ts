@@ -1,7 +1,7 @@
 import { Location } from '../proxy/abstractProxy';
 import { Params, Secret } from '../model/secret';
 import { State } from '../model/state';
-import { CompleteInvoice, CollectorState, CollectorType, Config } from './abstractCollector';
+import { CompleteInvoice, CollectorState, CollectorType, Config, DownloadedInvoice, Invoice } from './abstractCollector';
 import { V2Collector } from './v2Collector';
 import { WebSocketServer } from '../websocket/webSocketServer';
 import { Credential, ModelInvoice } from '../model/credential';
@@ -17,16 +17,14 @@ export type EmailInvoiceWildcards = {
     attachmentName: string
 }
 
-export type EmailInvoice = {
-    id: string,
-    timestamp: number,
-    metadata: Record<string, any>
+export type EmailInvoice = Invoice & {
+    sender: string,
+    subject: string,
+    body: string,
+    attachmentName: string,
 }
 
-export type DownloadedEmailInvoice = EmailInvoice & {
-    data: string,
-    mimetype: string
-}
+export type DownloadedEmailInvoice = EmailInvoice & DownloadedInvoice;
 
 export abstract class EmailProvider extends V2Collector<EmailProviderConfig> {
 

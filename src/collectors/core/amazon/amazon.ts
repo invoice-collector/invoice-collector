@@ -1,12 +1,13 @@
 import { AbstractDriver } from '../../../driver/abstractDriver';
 import { AbstractElement } from '../../../driver/abstractElement';
-import { CollectorCaptcha, CollectorType, Invoice, CollectorAuthenticationMethod, CollectorState } from '../../../collectors/abstractCollector';
+import { CollectorCaptcha, CollectorType, CollectorAuthenticationMethod, CollectorState } from '../../../collectors/abstractCollector';
 import { LinearWebCollector } from '../../../collectors/linearWebCollector';
 import { AmazonSelectors } from './selectors';
 import { timestampFromString } from '../../../utils';
 import { TwofaPromise } from '../../../tasks/collect/twofaPromise';
 import { WebSocketServer } from '../../../websocket/webSocketServer';
 import { Params } from '../../../model/secret';
+import { WebInvoice } from '../../webCollector';
 
 export class AmazonCollector extends LinearWebCollector {
 
@@ -18,7 +19,7 @@ export class AmazonCollector extends LinearWebCollector {
         id: 'amazon',
         name: 'Amazon (.fr)',
         description: 'i18n.collectors.amazon.description',
-        version: '45',
+        version: '46',
         website: 'https://www.amazon.fr',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Amazon_icon.svg',
         type: CollectorType.WEB,
@@ -227,7 +228,7 @@ export class AmazonCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null> {
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null> {
         // Get timestamp
         const date = await element.getAttribute(AmazonSelectors.CONTAINER_ORDER_DATE, 'textContent');
         const timestamp = timestampFromString(date, 'd MMMM yyyy', this.language);
@@ -269,13 +270,14 @@ export class AmazonCollector extends LinearWebCollector {
             amount,
             link,
             downloadButton: downloadElement,
+            metadata: {},
         };
     }
 
     /**
      * @inheritdoc
      */
-    async download(driver: AbstractDriver, invoice: Invoice): Promise<string[]> {
+    async download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]> {
         const documents: string[] = [];
 
         // Get origin

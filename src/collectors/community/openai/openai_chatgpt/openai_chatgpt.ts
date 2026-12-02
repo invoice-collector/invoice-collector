@@ -1,9 +1,10 @@
 import { AbstractDriver } from '../../../../driver/abstractDriver';
 import { AbstractElement } from '../../../../driver/abstractElement';
-import { CollectorCaptcha, CollectorType, Invoice, CollectorAuthenticationMethod, CollectorState } from '../../../abstractCollector';
+import { CollectorCaptcha, CollectorType, CollectorAuthenticationMethod, CollectorState } from '../../../abstractCollector';
 import { OpenaiCommonCollector } from '../openai_common/openaiCommon';
 import { OpenaiSelectors } from './selectors';
 import * as utils from '../../../../utils';
+import { WebInvoice } from '../../../webCollector';
 
 export class OpenaiChatgptCollector extends OpenaiCommonCollector {
 
@@ -11,7 +12,7 @@ export class OpenaiChatgptCollector extends OpenaiCommonCollector {
         id: 'openai_chatgpt',
         name: 'OpenAI (ChatGPT Plus)',
         description: 'i18n.collectors.openai_chatgpt.description',
-        version: '13',
+        version: '14',
         website: 'https://chatgpt.com',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/6/66/OpenAI_logo_2025_(symbol).svg',
         type: CollectorType.WEB,
@@ -92,7 +93,7 @@ export class OpenaiChatgptCollector extends OpenaiCommonCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null> {
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null> {
         // Get url before map
         const link = driver.url();
 
@@ -115,6 +116,7 @@ export class OpenaiChatgptCollector extends OpenaiCommonCollector {
             link,
             amount,
             downloadButton: element,
+            metadata: {}
         };
     }
 }

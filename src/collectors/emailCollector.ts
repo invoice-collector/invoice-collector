@@ -105,18 +105,19 @@ export abstract class EmailCollector extends V2Collector<EmailCollectorConfig> {
                     // If invoice is more recent than the download_from_timestamp
                     if (download_from_timestamp <= invoice.timestamp) {
                         const downloadedInvoice = await emailProvider.downloadInvoice(invoice);
-                        completeInvoices.push({
-                            id: downloadedInvoice.id,
-                            timestamp: downloadedInvoice.timestamp,
-                            link: '',
-                            downloadButton: null,
-                            data: downloadedInvoice.data,
-                            mimetype: downloadedInvoice.mimetype,
-                            hash: utils.hash_string(downloadedInvoice.data, 'md5'),
-                            collected_timestamp: Date.now(),
-                            requested: false,
-                            metadata: downloadedInvoice.metadata,
-                        });
+                        for(const document of downloadedInvoice.documents) {
+                            completeInvoices.push({
+                                id: downloadedInvoice.id,
+                                timestamp: downloadedInvoice.timestamp,
+                                link: '',
+                                data: document,
+                                mimetype: utils.mimetypeFromBase64(document),
+                                hash: utils.hash_string(document, 'md5'),
+                                collected_timestamp: Date.now(),
+                                requested: false,
+                                metadata: downloadedInvoice.metadata,
+                            });
+                        }
                     }
                     else {
                         // Add invoice without downloading it
@@ -124,7 +125,6 @@ export abstract class EmailCollector extends V2Collector<EmailCollectorConfig> {
                             id: invoice.id,
                             timestamp: invoice.timestamp,
                             link: '',
-                            downloadButton: null,
                             data: null,
                             mimetype: null,
                             hash: null,

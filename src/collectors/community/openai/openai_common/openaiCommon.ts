@@ -3,10 +3,10 @@ import { AbstractDriver } from '../../../../driver/abstractDriver';
 import { TwofaPromise } from '../../../../tasks/collect/twofaPromise';
 import { WebSocketServer } from '../../../../websocket/webSocketServer';
 import { LinearWebCollector } from '../../../linearWebCollector';
-import { Invoice } from '../../../abstractCollector';
 import { GoogleOauth2 } from '../../../oauth2/googleOauth2';
 import { MicrosoftOauth2 } from '../../../oauth2/microsoftOauth2';
 import { Params } from '../../../../model/secret';
+import { WebInvoice } from '../../../webCollector';
 
 export abstract class OpenaiCommonCollector extends LinearWebCollector {
 
@@ -112,7 +112,7 @@ export abstract class OpenaiCommonCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async download(driver: AbstractDriver, invoice: Invoice): Promise<string[]> {
+    async download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]> {
         // Open invoice in new tab
         await invoice.downloadButton.middleClick();
         // Download PDF
