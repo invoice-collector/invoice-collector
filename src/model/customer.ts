@@ -15,6 +15,12 @@ export enum Theme {
     DARK = 'dark'
 }
 
+export enum CustomerType {
+    COMPANY = 'company',
+    SOFTWARE = 'software',
+    ACCOUNTING = 'accounting'
+}
+
 // Authentication method preferences a customer can choose
 export enum CustomerAuthenticationMethod {
     SECRETS_ONLY = 'secretsOnly',
@@ -56,6 +62,7 @@ export class Customer {
     static DEFAULT_AUTHENTICATION_METHOD = CustomerAuthenticationMethod.INTERACTIVE_PREFERRED;
     static DEFAULT_DISPLAY_SKETCH_COLLECTORS = true;
     static DEFAULT_MAX_DELAY_BETWEEN_COLLECT = 2592000000; // 30 days in milliseconds
+    static DEFAULT_TYPE = CustomerType.COMPANY;
 
     /**
      * Gets all customers from the database.
@@ -142,6 +149,7 @@ export class Customer {
             utils.hash_string(bearer),
             utils.convertNameToInviteId(Customer.DEFAULT_NAME),
             Date.now(),
+            Customer.DEFAULT_TYPE
         );
         return {
             bearer,
@@ -158,6 +166,7 @@ export class Customer {
     bearer: string;
     inviteId: string;
     createdAt: number;
+    type: CustomerType;
     theme: Theme;
     subscribedCollectors: string[];
     isSubscribedToAll: boolean;
@@ -177,6 +186,7 @@ export class Customer {
      * @param bearer The hashed bearer token for the customer.
      * @param inviteId The invite ID for the customer.
      * @param createdAt The timestamp when the customer was created.
+     * @param type The type of the customer. Default to {@link Customer.DEFAULT_TYPE}.
      * @param theme The theme preference of the customer. Default to {@link Theme.DEFAULT}.
      * @param subscribedCollectors The list of collectors the customer is subscribed to. Default to {@link Customer.DEFAULT_SUBSCRIBED_COLLECTORS}.
      * @param isSubscribedToAll Indicates if the customer is subscribed to all collectors. Default to {@link Customer.DEFAULT_IS_SUBSCRIBED_TO_ALL}.
@@ -195,6 +205,7 @@ export class Customer {
         bearer: string,
         inviteId: string,
         createdAt: number,
+        type: CustomerType,
         theme: Theme = Theme.DEFAULT,
         subscribedCollectors: string[] = Customer.DEFAULT_SUBSCRIBED_COLLECTORS,
         isSubscribedToAll: boolean = Customer.DEFAULT_IS_SUBSCRIBED_TO_ALL,
@@ -213,6 +224,7 @@ export class Customer {
         this.bearer = bearer;
         this.inviteId = inviteId;
         this.createdAt = createdAt;
+        this.type = type;
         this.theme = theme;
         this.subscribedCollectors = subscribedCollectors;
         this.isSubscribedToAll = isSubscribedToAll;
