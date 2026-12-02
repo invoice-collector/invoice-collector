@@ -411,6 +411,8 @@ app.post('/api/v1/login', authRateLimiter, async (req, res) => {
  *                 $ref: '#/components/schemas/name'
  *               cid:
  *                 $ref: '#/components/schemas/cid'
+ *               type:
+ *                 $ref: '#/components/schemas/customerType'
  *               locale:
  *                 $ref: '#/components/schemas/locale'
  *               inviteId:
@@ -442,6 +444,7 @@ app.post('/api/v1/signup', authRateLimiter, async (req, res) => {
             req.body.cid,
             req.body.locale,
             req.body.inviteId,
+            req.body.type,
         );
 
         // Build response

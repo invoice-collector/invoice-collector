@@ -5,7 +5,7 @@ import { SecretManagerFactory } from './secret_manager/secretManagerFactory';
 import { MissingField, MissingParams, StatusError } from './error';
 import { CollectorLoader } from './collectors/collectorLoader';
 import { User, UserStats } from './model/user';
-import { Customer, CustomerAuthenticationMethod, CustomerStats } from './model/customer';
+import { Customer, CustomerAuthenticationMethod, CustomerStats, CustomerType } from './model/customer';
 import { Credential } from './model/credential';
 import { CollectTask } from './tasks/collect/collectTask';
 import { AbstractCollector, CollectorState, CollectorType, Config } from './collectors/abstractCollector';
@@ -324,6 +324,7 @@ export class Server {
      * @param cid The company ID associated with the customer or user.
      * @param locale The locale of the customer or user.
      * @param inviteId The invite ID used for user signups.
+     * @param type The type of the customer signing up.
      */
     public async post_signup(
         email: string | undefined,
@@ -331,6 +332,7 @@ export class Server {
         cid: string | undefined,
         locale: string | undefined,
         inviteId: string | undefined,
+        type: unknown,
     ): Promise<void> {
         // Check if email field is missing
         if(!email) {
@@ -401,6 +403,16 @@ export class Server {
             await this.handleUserResetPassword(user);
         }
         else {
+            // Check if customerType field is missing
+            if(type === undefined || type === null || type === '') {
+                throw new MissingField('type');
+            }
+
+            // Check if customerType is valid
+            if(typeof type !== 'string' || !Object.values(CustomerType).includes(type as CustomerType)) {
+                throw new StatusError(`Customer type "${type}" is not supported. Available types are: ${Object.values(CustomerType).join(', ')}.`, 400);
+            }
+
             // Create new customer
             customer = new Customer(
                 email,
@@ -411,6 +423,7 @@ export class Server {
                 Customer.DEFAULT_BEARER,
                 utils.convertNameToInviteId(name),
                 Date.now(),
+                type as CustomerType
             );
 
             // Commit changes in database

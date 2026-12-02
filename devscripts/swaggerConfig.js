@@ -63,6 +63,12 @@ const SWAGGER_DEFINITION = {
                     description: 'Company Identification Number.',
                     example: 'C123456',
                 },
+                customerType: {
+                    type: 'string',
+                    description: 'Type of customer. Unused if an invite ID is provided.',
+                    enum: ['company', 'software', 'accounting'],
+                    example: 'company',
+                },
                 createdAt: {
                     type: 'number',
                     description: 'Creation timestamp in ms.',
