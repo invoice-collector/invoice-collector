@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@bitwarden/sdk-napi": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "axios": "^1.7.9",
     "chrome-launcher": "^1.2.2",
     "cron": "^4.4.0",
