@@ -164,6 +164,7 @@ export class ImapCollector extends EmailProvider {
                         invoices.push({
                             id: utils.hash_string(`${message.uid}:${attachment.part}`),
                             timestamp: message.envelope?.date ? new Date(message.envelope.date).getTime() : Date.now(),
+                            link: '',
                             sender: senderAddress,
                             subject: subject,
                             body: body,
@@ -172,7 +173,6 @@ export class ImapCollector extends EmailProvider {
                                 uid: message.uid,
                                 mailbox: mailbox.path,
                                 part: attachment.part,
-                                senderAddress: senderAddress,
                             },
                         });
                     }
@@ -206,8 +206,7 @@ export class ImapCollector extends EmailProvider {
 
             return {
                 ...invoice,
-                data: content.toString('base64'),
-                mimetype: downloaded[part].meta.contentType || 'application/octet-stream',
+                documents: [content.toString('base64')],
             };
         } finally {
             lock.release();

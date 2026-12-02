@@ -1,4 +1,4 @@
-import { WebInvoice, CompleteWebInvoice } from './webCollector';
+import { WebInvoice } from './webCollector';
 import { AbstractDriver } from '../driver/abstractDriver';
 import { AbstractElement } from '../driver/abstractElement';
 import { AuthenticationError, CollectorError, DisconnectedError, LoggableError, NoInvoiceFoundError, PartialCollectError } from '../error';
@@ -12,6 +12,7 @@ import { WebSocketServer } from '../websocket/webSocketServer';
 import { CollectorMemory } from '../model/collectorMemory';
 import { WebCollector } from './webCollector';
 import { Credential } from '../model/credential';
+import { CompleteInvoice } from './abstractCollector';
 
 export enum DocumentStrategy {
     SPLIT = 'split',
@@ -36,7 +37,7 @@ export abstract class LinearWebCollector extends WebCollector {
         useInteractiveLogin: boolean,
         providers: Credential[],
         driver: AbstractDriver | undefined,
-    ): Promise<CompleteWebInvoice[]> {
+    ): Promise<CompleteInvoice[]> {
         // Ensure driver is available
         if (!driver) {
             throw new Error('Driver was not provided to the web collector.');
@@ -229,7 +230,7 @@ export abstract class LinearWebCollector extends WebCollector {
             const previousInvoiceIds = previousInvoices.map((inv) => inv.id);
 
             // For each page
-            const invoices: CompleteWebInvoice[] = [];
+            const invoices: CompleteInvoice[] = [];
             const downloadErrors: LoggableError[] = [];
             let firstDownload = true;
             await this.forEachPage(driver, async () => {
@@ -262,7 +263,7 @@ export abstract class LinearWebCollector extends WebCollector {
                             timestamp: invoice.timestamp,
                             amount: invoice.amount?.trim(),
                             link: invoice.link?.trim(),
-                            metadata: invoice.metadata || {},
+                            metadata: invoice.metadata,
                             downloadButton: invoice.downloadButton || {},
                         };
 
@@ -300,7 +301,6 @@ export abstract class LinearWebCollector extends WebCollector {
                                             hash: utils.hash_string(document, 'md5'),
                                             collected_timestamp: Date.now(),
                                             requested: false,
-                                            metadata: invoice.metadata || {},
                                         });
                                     }
                                 }
@@ -337,7 +337,6 @@ export abstract class LinearWebCollector extends WebCollector {
                                     hash: null,
                                     collected_timestamp: null,
                                     requested: false,
-                                    metadata: {},
                                 });
                             }
                         }

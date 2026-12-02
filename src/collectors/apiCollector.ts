@@ -13,9 +13,10 @@ export type ApiConfig = Config & {
     state?: CollectorState,
     baseUrl: string
 }
+
 export type ApiInvoice = Invoice;
-export type DownloadedApiInvoice = DownloadedInvoice;
-export type CompleteApiInvoice = CompleteInvoice & ApiInvoice;
+
+export type DownloadedApiInvoice = ApiInvoice & DownloadedInvoice;
 
 export abstract class ApiCollector extends V2Collector<ApiConfig> {
 
@@ -43,7 +44,7 @@ export abstract class ApiCollector extends V2Collector<ApiConfig> {
         secret: Secret,
         download_from_timestamp: number,
         previousInvoices: ModelInvoice[],
-    ): Promise<CompleteApiInvoice[]> {
+    ): Promise<CompleteInvoice[]> {
         console.log('API Collector, do not use proxy');
 
         // Initialise axios instance
@@ -71,7 +72,7 @@ export abstract class ApiCollector extends V2Collector<ApiConfig> {
             const previousInvoiceIds = new Set(previousInvoices.map((invoice) => invoice.id));
             const newInvoices = uniqueInvoices.filter((invoice) => !previousInvoiceIds.has(invoice.id));
             const invoicesToDownload = uniqueInvoices.filter((invoice) => invoice.timestamp >= download_from_timestamp).length;
-            const completeInvoices: CompleteApiInvoice[] = [];
+            const completeInvoices: CompleteInvoice[] = [];
 
             if (newInvoices.length > 0) {
                 console.log(`Found ${uniqueInvoices.length} invoices, ${newInvoices.length} are new, ${invoicesToDownload} are to download`);
@@ -93,7 +94,6 @@ export abstract class ApiCollector extends V2Collector<ApiConfig> {
                             hash: null,
                             collected_timestamp: null,
                             requested: false,
-                            metadata: {},
                         });
                     }
                 }
@@ -161,7 +161,6 @@ export abstract class ApiCollector extends V2Collector<ApiConfig> {
                 hash: utils.hash_string(data, 'md5'),
                 collected_timestamp: Date.now(),
                 requested: false,
-                metadata: downloadedInvoice.metadata || {},
             };
         } catch (error) {
             // Get url

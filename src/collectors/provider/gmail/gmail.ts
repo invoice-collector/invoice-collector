@@ -118,6 +118,7 @@ export class GmailCollector extends EmailProvider {
                     invoices.push({
                         id: utils.hash_string(`${id}:${attachment.attachmentId}`),
                         timestamp: Number(message.internalDate) || Date.now(),
+                        link: '',
                         sender: senderAddress,
                         subject: subject,
                         body: body,
@@ -125,7 +126,6 @@ export class GmailCollector extends EmailProvider {
                         metadata: {
                             messageId: id,
                             attachmentId: attachment.attachmentId,
-                            mimetype: attachment.mimeType,
                         },
                     });
                 }
@@ -141,14 +141,13 @@ export class GmailCollector extends EmailProvider {
      * @inheritdoc
      */
     async downloadInvoice(invoice: EmailInvoice): Promise<DownloadedEmailInvoice> {
-        const { messageId, attachmentId, mimetype } = invoice.metadata as { messageId: string, attachmentId: string, mimetype: string };
+        const { messageId, attachmentId } = invoice.metadata as { messageId: string, attachmentId: string, mimetype: string };
 
         const attachment = await this.request('GET', `/messages/${messageId}/attachments/${attachmentId}`);
 
         return {
             ...invoice,
-            data: Buffer.from(attachment.data, 'base64url').toString('base64'),
-            mimetype: mimetype || 'application/octet-stream',
+            documents: [Buffer.from(attachment.data, 'base64url').toString('base64')],
         };
     }
 

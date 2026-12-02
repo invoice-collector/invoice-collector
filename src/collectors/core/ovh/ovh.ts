@@ -1,7 +1,7 @@
 import * as crypto from 'crypto';
 import { AxiosInstance } from 'axios';
 import { ApiCollector, ApiInvoice, DownloadedApiInvoice } from '../../apiCollector';
-import { CollectorState, CollectorType, DownloadedInvoice, Invoice } from '../../abstractCollector';
+import { CollectorState, CollectorType } from '../../abstractCollector';
 import { AuthenticationError } from '../../../error';
 import { WebSocketServer } from '../../../websocket/webSocketServer';
 import { Params } from '../../../model/secret';
@@ -78,6 +78,7 @@ export class OvhCollector extends ApiCollector {
                 timestamp: new Date(bill.date).getTime(),
                 amount: bill.priceWithTax.text,
                 link: bill.pdfUrl,
+                metadata: {}
             };
         }));
     }

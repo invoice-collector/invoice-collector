@@ -1,4 +1,4 @@
-import { CollectorType, CollectorCaptcha, CollectorState, Config, CollectorAuthenticationMethod, Invoice, DownloadedInvoice, CompleteInvoice } from './abstractCollector';
+import { CollectorType, CollectorCaptcha, CollectorState, Config, CollectorAuthenticationMethod, Invoice, DownloadedInvoice } from './abstractCollector';
 import { AbstractDriver } from '../driver/abstractDriver';
 import { V2Collector } from './v2Collector';
 import { WebSocketServer } from '../websocket/webSocketServer';
@@ -21,11 +21,12 @@ export type WebConfig = Config & {
     },
     authenticationMethod: CollectorAuthenticationMethod
 }
+
 export type WebInvoice = Invoice & {
-        downloadButton: AbstractElement,
+    downloadButton: AbstractElement,
 };
-export type DownloadedWebIInvoice = DownloadedInvoice & WebInvoice;
-export type CompleteWebInvoice = CompleteInvoice & WebInvoice;
+
+export type DownloadedWebInvoice = WebInvoice & DownloadedInvoice;
 
 export abstract class WebCollector extends V2Collector<WebConfig> {
 
