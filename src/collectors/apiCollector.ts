@@ -71,12 +71,9 @@ export abstract class ApiCollector extends V2Collector<ApiConfig> {
             );
             const previousInvoiceIds = new Set(previousInvoices.map((invoice) => invoice.id));
             const newInvoices = uniqueInvoices.filter((invoice) => !previousInvoiceIds.has(invoice.id));
-            const invoicesToDownload = uniqueInvoices.filter((invoice) => invoice.timestamp >= download_from_timestamp).length;
             const completeInvoices: CompleteInvoice[] = [];
 
             if (newInvoices.length > 0) {
-                console.log(`Found ${uniqueInvoices.length} invoices, ${newInvoices.length} are new, ${invoicesToDownload} are to download`);
-                console.log(`Downloading invoices since ${new Date(download_from_timestamp).toISOString()}`);
                 state.update(State._6_DOWNLOADING);
                 webSocketServer?.sendState(State._6_DOWNLOADING);
 
