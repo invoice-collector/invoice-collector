@@ -20,6 +20,10 @@ export type EmailInvoiceWildcards = {
 export type EmailInvoice = {
     id: string,
     timestamp: number,
+    sender: string,
+    subject: string,
+    body: string,
+    attachmentName: string,
     metadata: Record<string, any>
 }
 

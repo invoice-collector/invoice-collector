@@ -164,10 +164,11 @@ export class ImapCollector extends EmailProvider {
                         invoices.push({
                             id: utils.hash_string(`${message.uid}:${attachment.part}`),
                             timestamp: message.envelope?.date ? new Date(message.envelope.date).getTime() : Date.now(),
+                            sender: senderAddress,
+                            subject: subject,
+                            body: body,
+                            attachmentName: attachment.filename,
                             metadata: {
-                                subject: subject,
-                                body: body,
-                                attachmentName: attachment.filename,
                                 uid: message.uid,
                                 mailbox: mailbox.path,
                                 part: attachment.part,

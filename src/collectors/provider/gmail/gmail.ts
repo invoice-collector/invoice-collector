@@ -118,10 +118,11 @@ export class GmailCollector extends EmailProvider {
                     invoices.push({
                         id: utils.hash_string(`${id}:${attachment.attachmentId}`),
                         timestamp: Number(message.internalDate) || Date.now(),
+                        sender: senderAddress,
+                        subject: subject,
+                        body: body,
+                        attachmentName: attachment.filename,
                         metadata: {
-                            subject: subject,
-                            body: body,
-                            attachmentName: attachment.filename,
                             messageId: id,
                             attachmentId: attachment.attachmentId,
                             mimetype: attachment.mimeType,
