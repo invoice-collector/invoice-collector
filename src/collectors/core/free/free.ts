@@ -2,9 +2,10 @@ import { LinearWebCollector } from '../../linearWebCollector';
 import { FreeSelectors } from './selectors';
 import { AbstractDriver } from '../../../driver/abstractDriver';
 import { AbstractElement } from '../../../driver/abstractElement';
-import { CollectorCaptcha, CollectorType, Invoice, CollectorAuthenticationMethod, CollectorState } from '../../abstractCollector';
+import { CollectorCaptcha, CollectorType, CollectorAuthenticationMethod, CollectorState } from '../../abstractCollector';
 import { WebSocketServer } from '../../../websocket/webSocketServer';
 import { Params } from '../../../model/secret';
+import { WebInvoice } from '../../webCollector';
 
 export class FreeCollector extends LinearWebCollector {
 
@@ -12,7 +13,7 @@ export class FreeCollector extends LinearWebCollector {
         id: 'free',
         name: 'Free',
         description: 'i18n.collectors.free.description',
-        version: '13',
+        version: '14',
         website: 'https://www.free.fr',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/5/52/Free_logo.svg',
         type: CollectorType.WEB,
@@ -83,7 +84,7 @@ export class FreeCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice> {
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice> {
         const downloadButton = await element.getElement(FreeSelectors.BUTTON_DOWNLOAD);
         const link = await driver.origin() + '/' + await element.getAttribute(FreeSelectors.BUTTON_DOWNLOAD, 'href');
         const amount = await element.getAttribute(FreeSelectors.CONTAINER_AMOUNT, 'textContent');
@@ -115,7 +116,7 @@ export class FreeCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async download(driver: AbstractDriver, invoice: Invoice): Promise<string[]> {
+    async download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]> {
         return [await this.download_link(driver, invoice.link)];
     }
 }

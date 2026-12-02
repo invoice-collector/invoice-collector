@@ -4,9 +4,8 @@ import { AbstractElement } from '../../../../driver/abstractElement';
 import { WebSocketServer } from '../../../../websocket/webSocketServer';
 import { TwofaPromise } from '../../../../tasks/collect/twofaPromise';
 import * as utils from '../../../../utils';
-import { Invoice } from '../../../abstractCollector';
 import { AuthenticationError } from '../../../../error';
-import { WebCollector } from '../../../webCollector';
+import { WebCollector, WebInvoice } from '../../../webCollector';
 import { Params } from '../../../../model/secret';
 
 export class OrangeHelper {
@@ -162,7 +161,7 @@ export class OrangeHelper {
      * @param element The invoice element from which to extract the data.
      * @returns The extracted invoice data, or `null` if the invoice collection must be canceled.
      */
-    static async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null> {
+    static async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null> {
         // Get url before map
         const link = driver.url();
         const contractId = link.match(/\/facture-paiement\/(\d+)\//)?.[1];
@@ -191,7 +190,7 @@ export class OrangeHelper {
      * @param collector The web collector instance used for the download.
      * @returns An array of file paths for the downloaded files.
      */
-    static async download(driver: AbstractDriver, invoice: Invoice, collector: WebCollector): Promise<string[]> {
+    static async download(driver: AbstractDriver, invoice: WebInvoice, collector: WebCollector): Promise<string[]> {
         // Click on element
         await invoice.downloadButton.middleClick({ useFallbackMethod: true });
 

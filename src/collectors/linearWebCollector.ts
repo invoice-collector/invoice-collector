@@ -1,9 +1,9 @@
-import { Invoice, CompleteInvoice } from './abstractCollector';
+import { WebInvoice, CompleteWebInvoice } from './webCollector';
 import { AbstractDriver } from '../driver/abstractDriver';
 import { AbstractElement } from '../driver/abstractElement';
 import { AuthenticationError, CollectorError, DisconnectedError, LoggableError, NoInvoiceFoundError, PartialCollectError } from '../error';
 import { ProxyFactory } from '../proxy/proxyFactory';
-import { Location, Proxy } from '../proxy/abstractProxy';
+import { Location } from '../proxy/abstractProxy';
 import { Params, Secret } from '../model/secret';
 import { TwofaPromise } from '../tasks/collect/twofaPromise';
 import { State } from '../model/state';
@@ -36,7 +36,7 @@ export abstract class LinearWebCollector extends WebCollector {
         useInteractiveLogin: boolean,
         providers: Credential[],
         driver: AbstractDriver | undefined,
-    ): Promise<CompleteInvoice[]> {
+    ): Promise<CompleteWebInvoice[]> {
         // Ensure driver is available
         if (!driver) {
             throw new Error('Driver was not provided to the web collector.');
@@ -229,7 +229,7 @@ export abstract class LinearWebCollector extends WebCollector {
             const previousInvoiceIds = previousInvoices.map((inv) => inv.id);
 
             // For each page
-            const invoices: CompleteInvoice[] = [];
+            const invoices: CompleteWebInvoice[] = [];
             const downloadErrors: LoggableError[] = [];
             let firstDownload = true;
             await this.forEachPage(driver, async () => {
@@ -249,7 +249,7 @@ export abstract class LinearWebCollector extends WebCollector {
                     // For each invoice element
                     for (const element of invoiceElements) {
                         // Get invoice data
-                        let invoice: Invoice | null = await this.data(driver, element);
+                        let invoice: WebInvoice | null = await this.data(driver, element);
 
                         // Ignore if null
                         if (invoice === null) {
@@ -337,7 +337,6 @@ export abstract class LinearWebCollector extends WebCollector {
                                     hash: null,
                                     collected_timestamp: null,
                                     requested: false,
-                                    downloadButton: null,
                                     metadata: {},
                                 });
                             }
@@ -467,7 +466,7 @@ export abstract class LinearWebCollector extends WebCollector {
      * @param element The invoice element from which to extract the data.
      * @returns The extracted invoice data, or `null` if the invoice collection must be canceled.
      */
-    abstract data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null>;
+    abstract data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null>;
 
     /**
      * Downloads the files associated with a specific invoice.
@@ -475,5 +474,5 @@ export abstract class LinearWebCollector extends WebCollector {
      * @param invoice The invoice for which to download the files.
      * @returns An array of file paths for the downloaded files.
      */
-    abstract download(driver: AbstractDriver, invoice: Invoice): Promise<string[]>;
+    abstract download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]>;
 }

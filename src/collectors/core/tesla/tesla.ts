@@ -1,6 +1,6 @@
 import { AxiosInstance } from 'axios';
 import { ApiCollector } from '../../apiCollector';
-import { CollectorState, CollectorType, DownloadedInvoice } from '../../abstractCollector';
+import { CollectorState, CollectorType, DownloadedInvoice, Invoice } from '../../abstractCollector';
 import { AuthenticationError } from '../../../error';
 import { WebSocketServer } from '../../../websocket/webSocketServer';
 import * as utils from '../../../utils';
@@ -53,7 +53,7 @@ export class TeslaCollector extends ApiCollector {
     /**
      * @inheritdoc
      */
-    async collect(instance: AxiosInstance, webSocketServer: WebSocketServer | undefined, params: Params): Promise<any[]> {
+    async collect(instance: AxiosInstance, webSocketServer: WebSocketServer | undefined, params: Params): Promise<Invoice[]> {
         await this.handleOauth2(params, webSocketServer, {
             instance,
             baseUrl: TeslaCollector.CONFIG.baseUrl,
@@ -66,7 +66,7 @@ export class TeslaCollector extends ApiCollector {
         // Set the Authorization header for future requests
         instance.defaults.headers.common['Authorization'] = `Bearer ${params.access_token.value}`;
 
-        const invoices: any[] = [];
+        const invoices: Invoice[] = [];
         for (let page = 1; page <= TeslaCollector.MAX_PAGES; page++) {
             // Get the charging history for the current page
             const sessions = await this.getChargingHistory(instance, page);
@@ -115,7 +115,7 @@ export class TeslaCollector extends ApiCollector {
     /**
      * @inheritdoc
      */
-    async download(instance: AxiosInstance, invoice: any): Promise<DownloadedInvoice> {
+    async download(instance: AxiosInstance, invoice: Invoice): Promise<DownloadedInvoice> {
         // Download the PDF
         const data = await this.downloadInvoice(instance, invoice.link);
         return {

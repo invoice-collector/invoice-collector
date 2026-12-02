@@ -1,5 +1,5 @@
-import { CollectorType, CollectorState, Invoice, CollectorAuthenticationMethod } from './abstractCollector';
-import { WebConfig } from './webCollector';
+import { CollectorType, CollectorState, CollectorAuthenticationMethod } from './abstractCollector';
+import { WebConfig, WebInvoice } from './webCollector';
 import { AbstractDriver } from '../driver/abstractDriver';
 import { AbstractElement } from '../driver/abstractElement';
 import { WebSocketServer } from '../websocket/webSocketServer';
@@ -56,14 +56,14 @@ export abstract class SketchCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null> {
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null> {
         throw new Error('Method not implemented.');
     }
 
     /**
      * @inheritdoc
      */
-    async download(driver: AbstractDriver, invoice: Invoice): Promise<string[]> {
+    async download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]> {
         throw new Error('Method not implemented.');
     }
 }

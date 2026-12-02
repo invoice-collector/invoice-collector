@@ -1,5 +1,5 @@
 import { TwofaPromise } from '../../../../tasks/collect/twofaPromise';
-import { CollectorCaptcha, CollectorType, Invoice, CollectorAuthenticationMethod, CollectorState } from '../../../abstractCollector';
+import { CollectorCaptcha, CollectorType, CollectorAuthenticationMethod, CollectorState } from '../../../abstractCollector';
 import { OrangeHelper } from '../helper/orangeHelper';
 import { LinearWebCollector } from '../../../linearWebCollector';
 import { AbstractDriver } from '../../../../driver/abstractDriver';
@@ -7,6 +7,7 @@ import { AbstractElement } from '../../../../driver/abstractElement';
 import { WebSocketServer } from '../../../../websocket/webSocketServer';
 import { SoshSelectors } from './selectors';
 import { Params } from '../../../../model/secret';
+import { WebInvoice } from '../../../webCollector';
 
 export class SoshCollector extends LinearWebCollector {
 
@@ -14,7 +15,7 @@ export class SoshCollector extends LinearWebCollector {
         id: 'sosh',
         name: 'Sosh',
         description: 'i18n.collectors.sosh.description',
-        version: '12',
+        version: '13',
         website: 'https://www.sosh.fr/',
         logo: 'https://upload.wikimedia.org/wikipedia/fr/7/7d/Sosh_%28logo_bleu%29.svg',
         type: CollectorType.WEB,
@@ -108,14 +109,14 @@ export class SoshCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null> {
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null> {
         return await OrangeHelper.data(driver, element);
     }
 
     /**
      * @inheritdoc
      */
-    async download(driver: AbstractDriver, invoice: Invoice): Promise<string[]> {
+    async download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]> {
         return await OrangeHelper.download(driver, invoice, this);
     }
 }

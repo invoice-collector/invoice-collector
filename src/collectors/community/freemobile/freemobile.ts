@@ -2,11 +2,12 @@ import { LinearWebCollector } from '../../linearWebCollector';
 import { FreeMobileSelectors } from './selectors';
 import { AbstractDriver } from '../../../driver/abstractDriver';
 import { AbstractElement } from '../../../driver/abstractElement';
-import { CollectorCaptcha, CollectorType, Invoice, CollectorAuthenticationMethod, CollectorState } from '../../abstractCollector';
+import { CollectorCaptcha, CollectorType, CollectorAuthenticationMethod, CollectorState } from '../../abstractCollector';
 import { TwofaPromise } from '../../../tasks/collect/twofaPromise';
 import * as utils from '../../../utils';
 import { WebSocketServer } from '../../../websocket/webSocketServer';
 import { Params } from '../../../model/secret';
+import { WebInvoice } from '../../webCollector';
 
 export class FreeMobileCollector extends LinearWebCollector {
 
@@ -14,7 +15,7 @@ export class FreeMobileCollector extends LinearWebCollector {
         id: 'freemobile',
         name: 'Free Mobile',
         description: 'i18n.collectors.freemobile.description',
-        version: '13',
+        version: '14',
         website: 'https://mobile.free.fr',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/1/1d/Free_mobile_2011.svg',
         type: CollectorType.WEB,
@@ -146,7 +147,7 @@ export class FreeMobileCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null>{
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null>{
         const downloadButton = await element.getElement(FreeMobileSelectors.CONTAINER_INVOICE_LINK);
         const link = await element.getAttribute(FreeMobileSelectors.CONTAINER_INVOICE_LINK, 'href');
         const stringDate = await element.getAttribute(FreeMobileSelectors.CONTAINER_INVOICE_DATE, 'textContent');
@@ -171,7 +172,7 @@ export class FreeMobileCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async download(driver: AbstractDriver, invoice: Invoice): Promise<string[]> {
+    async download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]> {
         return [await this.download_link(driver, invoice.link)];
     }
 }

@@ -1,7 +1,7 @@
 import * as crypto from 'crypto';
 import { AxiosInstance } from 'axios';
-import { ApiCollector } from '../../apiCollector';
-import { CollectorState, CollectorType, DownloadedInvoice } from '../../abstractCollector';
+import { ApiCollector, ApiInvoice, DownloadedApiInvoice } from '../../apiCollector';
+import { CollectorState, CollectorType, DownloadedInvoice, Invoice } from '../../abstractCollector';
 import { AuthenticationError } from '../../../error';
 import { WebSocketServer } from '../../../websocket/webSocketServer';
 import { Params } from '../../../model/secret';
@@ -62,7 +62,7 @@ export class OvhCollector extends ApiCollector {
     /**
      * @inheritdoc
      */
-    async collect(instance: AxiosInstance, webSocketServer: WebSocketServer | undefined, params: Params): Promise<any[]> {
+    async collect(instance: AxiosInstance, webSocketServer: WebSocketServer | undefined, params: Params): Promise<ApiInvoice[]> {
         // Set default headers
         instance.defaults.headers.common['X-Ovh-Application'] = params.app_key.value;
         instance.defaults.headers.common['X-Ovh-Consumer'] = params.consumer_key.value;
@@ -71,7 +71,7 @@ export class OvhCollector extends ApiCollector {
         const bill_ids = await this.request(instance, params, 'GET', '/me/bill');
         
         // Return bills
-        return await Promise.all(bill_ids.map(async (id: any) => {
+        return await Promise.all(bill_ids.map(async (id: any): Promise<ApiInvoice> => {
             const bill = await this.request(instance, params, 'GET', `/me/bill/${id}`);
             return {
                 id,
@@ -85,7 +85,7 @@ export class OvhCollector extends ApiCollector {
     /**
      * @inheritdoc
      */
-    async download(instance: AxiosInstance, invoice: any): Promise<DownloadedInvoice> {
+    async download(instance: AxiosInstance, invoice: ApiInvoice): Promise<DownloadedApiInvoice> {
         return {
             ...invoice,
             documents: [

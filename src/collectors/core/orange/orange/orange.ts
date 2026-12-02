@@ -1,13 +1,14 @@
 import { OrangeSelectors } from './selectors';
 import { AbstractDriver } from '../../../../driver/abstractDriver';
 import { AbstractElement } from '../../../../driver/abstractElement';
-import { CollectorCaptcha, CollectorType, Invoice, CollectorAuthenticationMethod, CollectorState } from '../../../../collectors/abstractCollector';
+import { CollectorCaptcha, CollectorType, CollectorAuthenticationMethod, CollectorState } from '../../../../collectors/abstractCollector';
 import { AuthenticationError } from '../../../../error';
 import { OrangeHelper } from '../helper/orangeHelper';
 import { WebSocketServer } from '../../../../websocket/webSocketServer';
 import { TwofaPromise } from '../../../../tasks/collect/twofaPromise';
 import { LinearWebCollector } from '../../../linearWebCollector';
 import { Params } from '../../../../model/secret';
+import { WebInvoice } from '../../../webCollector';
 
 export class OrangeCollector extends LinearWebCollector {
 
@@ -15,7 +16,7 @@ export class OrangeCollector extends LinearWebCollector {
         id: 'orange',
         name: 'Orange (.fr)',
         description: 'i18n.collectors.orange.description',
-        version: '35',
+        version: '36',
         website: 'https://www.orange.fr',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Orange_logo.svg',
         type: CollectorType.WEB,
@@ -120,14 +121,14 @@ export class OrangeCollector extends LinearWebCollector {
     /**
      * @inheritdoc
      */
-    async data(driver: AbstractDriver, element: AbstractElement): Promise<Invoice | null> {
+    async data(driver: AbstractDriver, element: AbstractElement): Promise<WebInvoice | null> {
         return await OrangeHelper.data(driver, element);
     }
 
     /**
      * @inheritdoc
      */
-    async download(driver: AbstractDriver, invoice: Invoice): Promise<string[]> {
+    async download(driver: AbstractDriver, invoice: WebInvoice): Promise<string[]> {
         return await OrangeHelper.download(driver, invoice, this);
     }
 }

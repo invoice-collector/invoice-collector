@@ -85,7 +85,6 @@ export type Invoice = {
     timestamp: number,
     amount?: string,
     link: string,
-    downloadButton: AbstractElement,
     metadata?: Record<string, any>
 }
 
@@ -94,12 +93,11 @@ export type DownloadedInvoice = Invoice & {
     metadata?: Record<string, any>,
 }
 
-export type CompleteInvoice = Omit<Invoice, 'downloadButton'> & {
+export type CompleteInvoice = Invoice & {
     data: string | null,
     mimetype: string | null,
     hash: string | null,
     collected_timestamp: number | null,
-    downloadButton: AbstractElement | null,
     requested: boolean,
     description?: string,
     metadata: Record<string, any>,
