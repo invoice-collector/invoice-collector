@@ -19,7 +19,7 @@ export class TeslaCollector extends ApiCollector {
         id: 'tesla',
         name: 'Tesla',
         description: 'i18n.collectors.tesla.description',
-        version: '1',
+        version: '2',
         website: 'https://www.tesla.com',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/e/e8/Tesla_logo.png',
         type: CollectorType.API,
@@ -61,10 +61,6 @@ export class TeslaCollector extends ApiCollector {
             oauth2Url: TeslaCollector.OAUTH2_URL,
             clientId: TeslaCollector.CLIENT_ID,
             clientSecret: TeslaCollector.CLIENT_SECRET,
-            includeAudience: true,
-            requireRefreshTokenOnAuthorization: true,
-            requireRefreshTokenOnRefresh: true,
-            omitClientSecretOnRefresh: true,
         });
 
         // Set the Authorization header for future requests

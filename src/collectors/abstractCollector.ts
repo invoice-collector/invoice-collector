@@ -78,10 +78,6 @@ export type OAuth2Config = {
     oauth2Url: string,
     clientId: string,
     clientSecret: string,
-    includeAudience: boolean,
-    requireRefreshTokenOnAuthorization: boolean,
-    requireRefreshTokenOnRefresh: boolean,
-    omitClientSecretOnRefresh: boolean,
 };
 
 export type Invoice = {
@@ -242,14 +238,10 @@ export abstract class AbstractCollector<C extends Config> {
             code,
             redirect_uri: utils.REDIRECT_URI,
         });
-        const baseUrl = this.baseUrlFromCode(code, config.baseUrl);
-        config.instance.defaults.baseURL = baseUrl;
-        if (config.includeAudience) {
-            body.set('audience', baseUrl);
-        }
+        config.instance.defaults.baseURL = this.baseUrlFromCode(code, config.baseUrl);;
         const tokens = await this.requestOauth2Token(config, body);
-        if (!tokens?.access_token || (config.requireRefreshTokenOnAuthorization && !tokens.refresh_token)) {
-            throw new AuthenticationError(`i18n.collectors.${this.config.id}.authentication_error`, this);
+        if (!tokens?.access_token) {
+            throw new AuthenticationError(`i18n.collectors.all.authentication_error`, this);
         }
         params.access_token.value = tokens.access_token;
         if (tokens.refresh_token) {
@@ -267,14 +259,12 @@ export abstract class AbstractCollector<C extends Config> {
             grant_type: 'refresh_token',
             client_id: config.clientId,
             refresh_token: params.refresh_token.value,
+            client_secret: config.clientSecret
         });
-        if (!config.omitClientSecretOnRefresh) {
-            body.set('client_secret', config.clientSecret);
-        }
         config.instance.defaults.baseURL = this.baseUrlFromCode(params.refresh_token.value, config.baseUrl);
         const tokens = await this.requestOauth2Token(config, body);
-        if (!tokens?.access_token || (config.requireRefreshTokenOnRefresh && !tokens.refresh_token)) {
-            throw new AuthenticationError(`i18n.collectors.${this.config.id}.authentication_error`, this);
+        if (!tokens?.access_token) {
+            throw new AuthenticationError(`i18n.collectors.all.authentication_error`, this);
         }
         params.access_token.value = tokens.access_token;
         if (tokens.refresh_token) {

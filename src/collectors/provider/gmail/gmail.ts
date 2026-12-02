@@ -30,7 +30,7 @@ export class GmailCollector extends EmailProvider {
         name: 'i18n.collectors.gmail.name',
         description: 'i18n.collectors.gmail.description',
         instructions: 'i18n.collectors.gmail.instructions',
-        version: '2',
+        version: '3',
         website: 'https://gmail.com',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Gmail_icon_%282026%29.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original',
         type: CollectorType.PROVIDER,
@@ -60,10 +60,6 @@ export class GmailCollector extends EmailProvider {
             oauth2Url: GmailCollector.OAUTH2_URL,
             clientId: GmailCollector.CLIENT_ID,
             clientSecret: GmailCollector.CLIENT_SECRET,
-            includeAudience: false,
-            requireRefreshTokenOnAuthorization: false,
-            requireRefreshTokenOnRefresh: false,
-            omitClientSecretOnRefresh: false,
         });
 
         // Set the Authorization header for future requests
