@@ -114,7 +114,7 @@ export class OvhCollector extends ApiCollector {
             validateStatus: () => true,
         });
         if (response.status !== 200) {
-            throw new AuthenticationError('i18n.collectors.ovh.authentication_error', this);
+            throw new AuthenticationError('i18n.collectors.all.authentication_error', this);
         }
         return response.data;
     }

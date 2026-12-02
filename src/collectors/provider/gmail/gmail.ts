@@ -210,7 +210,7 @@ export class GmailCollector extends EmailProvider {
             ...options,
         });
         if (response.status === 401 || response.status === 403) {
-            throw new AuthenticationError('i18n.collectors.gmail.authentication_error', this);
+            throw new AuthenticationError('i18n.collectors.all.authentication_error', this);
         }
         else if (response.status < 200 || response.status >= 300) {
             throw new Error(`Request to ${url} failed with status code ${response.status}`, { cause: JSON.stringify(response.data) });

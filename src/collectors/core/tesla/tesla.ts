@@ -183,7 +183,7 @@ export class TeslaCollector extends ApiCollector {
             ...options,
         });
         if(response.status === 401 || response.status === 403) {
-            throw new AuthenticationError('i18n.collectors.tesla.authentication_error', this);
+            throw new AuthenticationError('i18n.collectors.all.authentication_error', this);
         }
         else if(response.status !== 200) {
             throw new Error(`Request failed with status code ${response.status}`);

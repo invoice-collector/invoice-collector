@@ -203,7 +203,7 @@ export abstract class AbstractCollector<C extends Config> {
         }
         else if (!params.access_token.value) {
             if (!webSocketServer) {
-                throw new AuthenticationError(`i18n.collectors.${this.config.id}.authentication_error`, this);
+                throw new AuthenticationError(`i18n.collectors.all.authentication_error`, this);
             }
             const url = config.oauth2Url.replace('{state}', encodeURIComponent(webSocketServer.oauth2State));
             const code = await webSocketServer.sendOauth2(url, false);
@@ -284,7 +284,7 @@ export abstract class AbstractCollector<C extends Config> {
             validateStatus: () => true,
         });
         if (response.status === 401 || response.status === 403) {
-            throw new AuthenticationError(`i18n.collectors.${this.config.id}.authentication_error`, this);
+            throw new AuthenticationError(`i18n.collectors.all.authentication_error`, this);
         }
         if (response.status < 200 || response.status >= 300) {
             throw new Error(`Request to ${config.tokenUrl} failed with status code ${response.status}`, { cause: JSON.stringify(response.data) });
