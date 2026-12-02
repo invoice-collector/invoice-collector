@@ -1,7 +1,7 @@
 import axios, { AxiosInstance } from 'axios';
 import { AuthenticationError } from '../../../error';
 import { CollectorAuthenticationMethod, CollectorState, CollectorType } from '../../abstractCollector';
-import { DownloadedEmailInvoice, EmailInvoice, EmailInvoiceWildcards, EmailProvider, EmailProviderConfig } from '../../emailProvider';
+import { DownloadedEmailInvoice, EmailInvoice, EmailInvoiceWildcards, EmailProvider } from '../../emailProvider';
 import { WebSocketServer } from '../../../websocket/webSocketServer';
 import * as utils from '../../../utils';
 import { Params } from '../../../model/secret';
@@ -17,11 +17,10 @@ type GmailMessagePart = {
 
 export class GmailCollector extends EmailProvider {
 
-    static REDIRECT_URI = `${utils.BACKEND_URI}/api/v1/oauth2`;
     static CLIENT_ID = utils.getEnvVar('OAUTH2_GMAIL_CLIENT_ID');
     static CLIENT_SECRET = utils.getEnvVar('OAUTH2_GMAIL_CLIENT_SECRET');
     static SCOPE = 'https://www.googleapis.com/auth/gmail.readonly';
-    static OAUTH2_URL = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GmailCollector.CLIENT_ID}&redirect_uri=${encodeURIComponent(GmailCollector.REDIRECT_URI)}&response_type=code&access_type=offline&prompt=consent&scope=${encodeURIComponent(GmailCollector.SCOPE)}&state={state}`;
+    static OAUTH2_URL = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GmailCollector.CLIENT_ID}&redirect_uri=${encodeURIComponent(utils.REDIRECT_URI)}&response_type=code&access_type=offline&prompt=consent&scope=${encodeURIComponent(GmailCollector.SCOPE)}&state={state}`;
     static TOKEN_URL = 'https://oauth2.googleapis.com/token';
     static BASE_URL = 'https://gmail.googleapis.com/gmail/v1/users/me';
     static PAGE_SIZE = 100;
@@ -54,19 +53,18 @@ export class GmailCollector extends EmailProvider {
      * @inheritdoc
      */
     async authenticate(params: Params, webSocketServer?: WebSocketServer): Promise<void> {
-        // If param does not contain a refresh token nor an access token, the user has not authenticated yet.
-        if (!params.refresh_token.value && !params.access_token.value && webSocketServer) {
-            // Build the Oauth2 URL with the state
-            const oauth2Url = GmailCollector.OAUTH2_URL.replace('{state}', webSocketServer.oauth2State);
-            // Send oauth2 url and wait for code
-            const code = await webSocketServer.sendOauth2(oauth2Url, false);
-            // Exchange the code for tokens
-            await this.getAccessToken(params, code);
-        }
-        else if (params.refresh_token.value) {
-            // Refresh the access token to ensure it is valid and up to date
-            await this.refreshAccessToken(params);
-        }
+        await this.handleOauth2(params, webSocketServer, {
+            instance: this.instance,
+            baseUrl: GmailCollector.BASE_URL,
+            tokenUrl: GmailCollector.TOKEN_URL,
+            oauth2Url: GmailCollector.OAUTH2_URL,
+            clientId: GmailCollector.CLIENT_ID,
+            clientSecret: GmailCollector.CLIENT_SECRET,
+            includeAudience: false,
+            requireRefreshTokenOnAuthorization: false,
+            requireRefreshTokenOnRefresh: false,
+            omitClientSecretOnRefresh: false,
+        });
 
         // Set the Authorization header for future requests
         this.instance.defaults.headers.common['Authorization'] = `Bearer ${params.access_token.value}`;
@@ -111,7 +109,8 @@ export class GmailCollector extends EmailProvider {
                     continue;
                 }
 
-                if (!bodyRegex.test(message.snippet || '')) {
+                const body = message.snippet || '';
+                if (!bodyRegex.test(body)) {
                     continue;
                 }
 
@@ -124,6 +123,9 @@ export class GmailCollector extends EmailProvider {
                         id: utils.hash_string(`${id}:${attachment.attachmentId}`),
                         timestamp: Number(message.internalDate) || Date.now(),
                         metadata: {
+                            subject: subject,
+                            body: body,
+                            attachmentName: attachment.filename,
                             messageId: id,
                             attachmentId: attachment.attachmentId,
                             mimetype: attachment.mimeType,
@@ -195,56 +197,6 @@ export class GmailCollector extends EmailProvider {
         }
 
         return attachments;
-    }
-
-    /**
-     * Exchanges the authorization code obtained from the user consent redirect for an access token and a refresh token.
-     * @param params The parameters object containing the necessary information for the token exchange.
-     * @param code The authorization code obtained from the user consent redirect.
-     */
-    private async getAccessToken(params: Params, code: string): Promise<void> {
-        const body = new URLSearchParams({
-            grant_type: 'authorization_code',
-            client_id: GmailCollector.CLIENT_ID,
-            client_secret: GmailCollector.CLIENT_SECRET,
-            code,
-            redirect_uri: GmailCollector.REDIRECT_URI,
-        });
-        // Perform request
-        const data = await this.request('POST', GmailCollector.TOKEN_URL, {
-            data: body.toString(),
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        });
-        if (!data?.access_token || !data?.refresh_token) {
-            throw new AuthenticationError('i18n.collectors.gmail.authentication_error', this);
-        }
-        // Update params with the new tokens for future use
-        params.access_token.value = data.access_token;
-        params.refresh_token.value = data.refresh_token;
-    }
-
-    /**
-     * Exchanges the refresh token for a new access token.
-     * @param params The parameters object containing the refresh token and other necessary information for the token exchange.
-     */
-    private async refreshAccessToken(params: Params): Promise<void> {
-        const body = new URLSearchParams({
-            grant_type: 'refresh_token',
-            client_id: GmailCollector.CLIENT_ID,
-            client_secret: GmailCollector.CLIENT_SECRET,
-            refresh_token: params.refresh_token.value,
-        });
-        // Perform request
-        const data = await this.request('POST', GmailCollector.TOKEN_URL, {
-            data: body.toString(),
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        });
-        if (!data?.access_token) {
-            throw new AuthenticationError('i18n.collectors.gmail.authentication_error', this);
-        }
-        // Update params with the new access token for future use
-        params.access_token.value = data.access_token;
-        // The refresh token remains unchanged and never expires
     }
 
     /**

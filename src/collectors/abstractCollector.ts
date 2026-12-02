@@ -1,6 +1,6 @@
-import axios from 'axios';
+import axios, { AxiosInstance } from 'axios';
 import { Location } from '../proxy/abstractProxy';
-import { Secret } from '../model/secret';
+import { Params, Secret } from '../model/secret';
 import { State } from '../model/state';
 import { WebSocketServer } from '../websocket/webSocketServer';
 import { Credential, ModelInvoice } from '../model/credential';
@@ -8,6 +8,7 @@ import { CustomerAuthenticationMethod } from '../model/customer';
 import * as utils from '../utils';
 import type { AbstractDriver } from '../driver/abstractDriver';
 import { AbstractElement } from '../driver/abstractElement';
+import { AuthenticationError } from '../error';
 
 export enum CollectorState {
     PLANNED = 'planned',
@@ -69,6 +70,19 @@ export type Config = {
     },
     state: CollectorState
 }
+
+export type OAuth2Config = {
+    instance: AxiosInstance,
+    baseUrl: string,
+    tokenUrl: string,
+    oauth2Url: string,
+    clientId: string,
+    clientSecret: string,
+    includeAudience: boolean,
+    requireRefreshTokenOnAuthorization: boolean,
+    requireRefreshTokenOnRefresh: boolean,
+    omitClientSecretOnRefresh: boolean,
+};
 
 export type Invoice = {
     id: string,
@@ -179,6 +193,113 @@ export abstract class AbstractCollector<C extends Config> {
      */
     constructor(config: C) {
         this.config = config;
+    }
+
+    /**
+     * Authenticates with OAuth2 or refreshes an existing token.
+     * @param params The parameters containing the OAuth2 tokens.
+     * @param webSocketServer The server used for interactive authorization.
+     * @param config The provider's OAuth2 configuration.
+     */
+    protected async handleOauth2(params: Params, webSocketServer: WebSocketServer | undefined, config: OAuth2Config): Promise<void> {
+        if (params.refresh_token.value) {
+            await this.refreshAccessToken(params, config);
+        }
+        else if (!params.access_token.value) {
+            if (!webSocketServer) {
+                throw new AuthenticationError(`i18n.collectors.${this.config.id}.authentication_error`, this);
+            }
+            const url = config.oauth2Url.replace('{state}', encodeURIComponent(webSocketServer.oauth2State));
+            const code = await webSocketServer.sendOauth2(url, false);
+            await this.getAccessToken(params, code, config);
+        }
+
+        // Set progress step to collecting
+        webSocketServer?.sendState(State._5_COLLECTING);
+    }
+
+    /**
+     * Resolves the API base URL from an authorization code or refresh token.
+     * @param code The authorization code or refresh token.
+     * @param baseUrl The configured default base URL.
+     * @returns The API base URL.
+     */
+    protected baseUrlFromCode(code: string, baseUrl: string): string {
+        return baseUrl;
+    }
+
+    /**
+     * Exchanges an OAuth2 authorization code for tokens.
+     * @param params The parameters in which to store tokens.
+     * @param code The authorization code.
+     * @param config The provider's OAuth2 configuration.
+     */
+    private async getAccessToken(params: Params, code: string, config: OAuth2Config): Promise<void> {
+        const body = new URLSearchParams({
+            grant_type: 'authorization_code',
+            client_id: config.clientId,
+            client_secret: config.clientSecret,
+            code,
+            redirect_uri: utils.REDIRECT_URI,
+        });
+        const baseUrl = this.baseUrlFromCode(code, config.baseUrl);
+        config.instance.defaults.baseURL = baseUrl;
+        if (config.includeAudience) {
+            body.set('audience', baseUrl);
+        }
+        const tokens = await this.requestOauth2Token(config, body);
+        if (!tokens?.access_token || (config.requireRefreshTokenOnAuthorization && !tokens.refresh_token)) {
+            throw new AuthenticationError(`i18n.collectors.${this.config.id}.authentication_error`, this);
+        }
+        params.access_token.value = tokens.access_token;
+        if (tokens.refresh_token) {
+            params.refresh_token.value = tokens.refresh_token;
+        }
+    }
+
+    /**
+     * Refreshes an OAuth2 access token.
+     * @param params The parameters containing the refresh token.
+     * @param config The provider's OAuth2 configuration.
+     */
+    private async refreshAccessToken(params: Params, config: OAuth2Config): Promise<void> {
+        const body = new URLSearchParams({
+            grant_type: 'refresh_token',
+            client_id: config.clientId,
+            refresh_token: params.refresh_token.value,
+        });
+        if (!config.omitClientSecretOnRefresh) {
+            body.set('client_secret', config.clientSecret);
+        }
+        config.instance.defaults.baseURL = this.baseUrlFromCode(params.refresh_token.value, config.baseUrl);
+        const tokens = await this.requestOauth2Token(config, body);
+        if (!tokens?.access_token || (config.requireRefreshTokenOnRefresh && !tokens.refresh_token)) {
+            throw new AuthenticationError(`i18n.collectors.${this.config.id}.authentication_error`, this);
+        }
+        params.access_token.value = tokens.access_token;
+        if (tokens.refresh_token) {
+            params.refresh_token.value = tokens.refresh_token;
+        }
+    }
+
+    /**
+     * Requests OAuth2 tokens from the provider.
+     * @param config The provider's OAuth2 configuration.
+     * @param body The token request parameters.
+     * @returns The provider's token response.
+     */
+    private async requestOauth2Token(config: OAuth2Config, body: URLSearchParams): Promise<{ access_token?: string, refresh_token?: string }> {
+        const response = await config.instance.post(config.tokenUrl, body.toString(), {
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            validateStatus: () => true,
+        });
+        if (response.status === 401 || response.status === 403) {
+            throw new AuthenticationError(`i18n.collectors.${this.config.id}.authentication_error`, this);
+        }
+        if (response.status < 200 || response.status >= 300) {
+            throw new Error(`Request to ${config.tokenUrl} failed with status code ${response.status}`, { cause: JSON.stringify(response.data) });
+        }
+        return response.data;
     }
 
     /**
