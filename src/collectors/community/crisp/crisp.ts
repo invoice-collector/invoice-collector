@@ -132,7 +132,8 @@ export class CrispCollector extends LinearWebCollector {
             timestamp: timestamp,
             amount: amount,
             link: driver.url(),
-            downloadButton: downloadButton
+            downloadButton: downloadButton,
+            metadata: {}
         };
     }
 

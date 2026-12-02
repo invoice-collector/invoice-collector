@@ -186,6 +186,7 @@ export class CarrefourCollector extends LinearWebCollector {
             timestamp,
             amount,
             downloadButton,
+            metadata: {}
         };
     }
 

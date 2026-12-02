@@ -107,6 +107,7 @@ export class OpenaiApiCollector extends OpenaiCommonCollector {
             link,
             amount,
             downloadButton: viewInvoice,
+            metadata: {}
         };
     }
 }

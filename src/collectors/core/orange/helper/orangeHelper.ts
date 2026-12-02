@@ -180,6 +180,7 @@ export class OrangeHelper {
             link,
             amount,
             downloadButton: pdfElement,
+            metadata: {}
         };
     }
 

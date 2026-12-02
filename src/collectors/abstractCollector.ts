@@ -85,12 +85,11 @@ export type Invoice = {
     timestamp: number,
     amount?: string,
     link: string,
-    metadata?: Record<string, any>
+    metadata: Record<string, any>
 }
 
 export type DownloadedInvoice = Invoice & {
     documents: string[],
-    metadata?: Record<string, any>,
 }
 
 export type CompleteInvoice = Invoice & {
@@ -100,7 +99,6 @@ export type CompleteInvoice = Invoice & {
     collected_timestamp: number | null,
     requested: boolean,
     description?: string,
-    metadata: Record<string, any>,
 }
 
 export abstract class AbstractCollector<C extends Config> {

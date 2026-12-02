@@ -166,6 +166,7 @@ export class FreeMobileCollector extends LinearWebCollector {
             timestamp,
             amount,
             downloadButton,
+            metadata: {}
         };
     }
 

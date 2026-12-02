@@ -170,7 +170,8 @@ export class MoteurimmoCollector extends LinearWebCollector {
             timestamp: utils.timestampFromString(day[0], "dd/MM/yyyy", 'fr'),
             amount: (amount || '').trim(),
             link,
-            downloadButton
+            downloadButton,
+            metadata: {}
         };
     }
 

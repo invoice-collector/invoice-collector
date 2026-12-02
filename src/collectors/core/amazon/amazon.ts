@@ -270,6 +270,7 @@ export class AmazonCollector extends LinearWebCollector {
             amount,
             link,
             downloadButton: downloadElement,
+            metadata: {},
         };
     }
 

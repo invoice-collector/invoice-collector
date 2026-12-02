@@ -116,6 +116,7 @@ export class OpenaiChatgptCollector extends OpenaiCommonCollector {
             link,
             amount,
             downloadButton: element,
+            metadata: {}
         };
     }
 }

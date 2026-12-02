@@ -110,6 +110,7 @@ export class FreeCollector extends LinearWebCollector {
             link,
             amount,
             downloadButton,
+            metadata: {}
         };
     }
 
