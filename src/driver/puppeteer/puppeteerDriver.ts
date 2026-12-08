@@ -329,6 +329,12 @@ export class PuppeteerDriver extends AbstractDriver<PuppeteerElement> {
             console.warn(`Failed to navigate to ${url}, navigation timeout`);
         }
 
+        // Wait for a rendering opportunity after navigation.
+        const rendered = await this.page.waitForFunction(() => new Promise<boolean>(resolve => {
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)));
+        }), { timeout });
+        await rendered.dispose();
+
         // Raise error if URL does not start with http
         if (!this.url().startsWith('http')) {
             throw new Error(`Invalid URL: ${url}`);
