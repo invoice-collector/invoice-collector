@@ -87,9 +87,15 @@ export class PuppeteerDriver extends AbstractDriver<PuppeteerElement> {
                 if (isScreencasting) {
                     await this.stopScreenCast();
                 }
-                const pages = await this.pages();
+                // Get all open pages that are not closed
+                const pages = (await this.pages())
+                    .filter(page => !page.isClosed());
+                // If there are any open pages, switch to the last one, else set page to null
                 if(pages.length > 0) {
                     this.page = buildPageWithCursor(pages[pages.length - 1]);
+                }
+                else {
+                    this.page = null;
                 }
                 // Resume the screencast on the previous page
                 if (isScreencasting && this.page) {
