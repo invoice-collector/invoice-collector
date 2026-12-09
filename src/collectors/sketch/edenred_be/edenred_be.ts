@@ -10,7 +10,7 @@ export class EdenredBeCollector extends SketchCollector {
         description: 'i18n.collectors.edenred_be.description',
         version: '0',
         website: 'https://www.myedenred.be/',
-        logo: 'https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/4510091.jpg',
+        logo: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Edenred.svg',
         type: CollectorType.SKETCH,
         params: {
             email: {
