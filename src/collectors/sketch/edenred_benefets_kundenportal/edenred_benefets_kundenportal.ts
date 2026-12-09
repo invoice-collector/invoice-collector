@@ -10,7 +10,7 @@ export class EdenredBenefetsKundenportalCollector extends SketchCollector {
         description: 'i18n.collectors.edenred_benefets_kundenportal.description',
         version: '0',
         website: 'https://kunde.edenred.de/page/invoices',
-        logo: 'https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/4417537.jpg',
+        logo: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Edenred.svg',
         type: CollectorType.SKETCH,
         params: {
             email: {

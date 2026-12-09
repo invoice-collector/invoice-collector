@@ -10,7 +10,7 @@ export class PartenaireedenredCollector extends SketchCollector {
         description: 'i18n.collectors.partenaireedenred.description',
         version: '0',
         website: 'https://partenaire.edenred.fr/s/connexion',
-        logo: 'https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/807185.jpg',
+        logo: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Edenred.svg',
         type: CollectorType.SKETCH,
         params: {
             email: {
