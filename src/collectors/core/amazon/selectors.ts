@@ -41,7 +41,7 @@ export const AmazonSelectors = {
         info: 'submit form button',
     },
     CONTAINER_LOGIN_ALERT: {
-        selector: "#auth-error-message-box:not([style*='display: none']) .a-alert-content, #auth-email-invalid-claim-alert[style*='display: block'] .a-alert-content",
+        selector: "#auth-error-message-box:not([style*='display: none']) .a-alert-content, #auth-email-invalid-claim-alert[style*='display: block'] .a-alert-content, #invalid-email-alert:not(.aok-hidden)",
         info: 'login alert container',
     },
     CONTAINER_PASSWORD_ALERT: {
