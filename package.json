@@ -31,7 +31,7 @@
     "i18n": "^0.15.1",
     "imapflow": "^1.7.6",
     "jszip": "^3.10.1",
-    "mongodb": "^7.5.0",
+    "mongodb": "^7.10.0",
     "pdf-lib": "^1.17.1",
     "rebrowser-puppeteer-core": "^25.14.101",
     "ts-node": "^10.9.2",
