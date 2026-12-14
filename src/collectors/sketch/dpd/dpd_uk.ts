@@ -2,15 +2,15 @@
 import { SketchCollector } from '../../sketchCollector';
 import { CollectorCaptcha, CollectorState, CollectorType, CollectorAuthenticationMethod } from '../../abstractCollector';
 
-export class DpdBusinessCollector extends SketchCollector {
+export class DpdUkCollector extends SketchCollector {
 
     static CONFIG = {
-        id: 'dpd_business',
-        name: 'DPD Business',
-        description: 'i18n.collectors.dpd_business.description',
+        id: 'dpd_uk',
+        name: 'DPD (.co.uk)',
+        description: 'i18n.collectors.dpd_uk.description',
         version: '0',
-        website: 'https://business.dpd.de/profil/meinkonto/rechnung-archiv.aspx',
-        logo: 'https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/2515103.jpg',
+        website: 'https://dpd.co.uk',
+        logo: 'https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/117395.jpg',
         type: CollectorType.SKETCH,
         params: {
             email: {
@@ -26,16 +26,16 @@ export class DpdBusinessCollector extends SketchCollector {
                 mandatory: true,
             },
         },
-        loginUrl: 'https://business.dpd.de/profil/meinkonto/rechnung-archiv.aspx',
+        loginUrl: 'https://my.dpd.co.uk/logon',
         captcha: CollectorCaptcha.NONE,
         authenticationMethod: CollectorAuthenticationMethod.ALL,
         state: CollectorState.PLANNED,
     };
 
     /**
-     * Constructs a new instance of the DpdBusinessCollector class.
+     * Constructs a new instance of the DpdUkCollector class.
      */
     constructor() {
-        super(DpdBusinessCollector.CONFIG);
+        super(DpdUkCollector.CONFIG);
     }
 }

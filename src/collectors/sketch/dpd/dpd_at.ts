@@ -2,15 +2,15 @@
 import { SketchCollector } from '../../sketchCollector';
 import { CollectorCaptcha, CollectorState, CollectorType, CollectorAuthenticationMethod } from '../../abstractCollector';
 
-export class MydpdUkCollector extends SketchCollector {
+export class DpdAtCollector extends SketchCollector {
 
     static CONFIG = {
-        id: 'mydpd_uk',
-        name: 'MyDPD UK',
-        description: 'i18n.collectors.mydpd_uk.description',
+        id: 'dpd_at',
+        name: 'DPD (.at)',
+        description: 'i18n.collectors.dpd_at.description',
         version: '0',
-        website: 'https://www.dpd.co.uk/umslogon/public/doLogon.do',
-        logo: 'https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/117395.jpg',
+        website: 'https://dpd.at',
+        logo: 'https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/391934.jpg',
         type: CollectorType.SKETCH,
         params: {
             email: {
@@ -26,16 +26,16 @@ export class MydpdUkCollector extends SketchCollector {
                 mandatory: true,
             },
         },
-        loginUrl: 'https://www.dpd.co.uk/umslogon/public/doLogon.do',
+        loginUrl: 'https://business.dpd.at/auth/login',
         captcha: CollectorCaptcha.NONE,
         authenticationMethod: CollectorAuthenticationMethod.ALL,
         state: CollectorState.PLANNED,
     };
 
     /**
-     * Constructs a new instance of the MydpdUkCollector class.
+     * Constructs a new instance of the DpdAtCollector class.
      */
     constructor() {
-        super(MydpdUkCollector.CONFIG);
+        super(DpdAtCollector.CONFIG);
     }
 }
