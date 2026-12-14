@@ -7,7 +7,7 @@ export class DpdDeCollector extends SketchCollector {
     static CONFIG = {
         id: 'dpd_de',
         name: 'DPD (.de)',
-        description: 'i18n.collectors.dpd_business.description',
+        description: 'i18n.collectors.dpd.description',
         version: '0',
         website: 'https://dpd.de',
         logo: 'https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/2515103.jpg',
