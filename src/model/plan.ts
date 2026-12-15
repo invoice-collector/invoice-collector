@@ -1,4 +1,4 @@
-import { CustomerType } from './customer';
+import { CustomerType } from './customerType';
 
 export class Plan {
 
