@@ -231,6 +231,14 @@ export class Customer {
     }
 
     /**
+     * Gets the available plans for the customer's type.
+     * @returns The matching plans.
+     */
+    async availablePlans(): Promise<Plan[]> {
+        return await DatabaseFactory.getDatabase().getPlans(this.type);
+    }
+
+    /**
      * Gets the user associated with the given remote ID.
      * @param remote_id The remote ID of the user to retrieve.
      * @returns The user associated with the given remote ID, or null if not found.

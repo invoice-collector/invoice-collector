@@ -576,6 +576,55 @@ app.post('/api/v1/reset', authRateLimiter, async (req, res) => {
 
 /**
  * @openapi
+ * /plans:
+ *   get:
+ *     tags: [Customer]
+ *     summary: List available plans
+ *     description: Returns plans available for the authenticated customer's type.
+ *     security:
+ *       - CustomerBearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Success
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/plan'
+ *       401:
+ *         description: Authentication error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/error'
+ *       429:
+ *         description: Too many requests
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/error'
+ *       500:
+ *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/error'
+ */
+// BEARER AUTHENTICATION
+app.get('/api/v1/customer/plans', async (req, res) => {
+    try {
+        console.log('GET /plans');
+        const response = await server.get_plans(req.headers.authorization);
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify(response));
+    } catch (e) {
+        handle_error(e, req, res);
+    }
+});
+
+/**
+ * @openapi
  * /customer:
  *   get:
  *     tags: [Customer]

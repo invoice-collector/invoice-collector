@@ -559,6 +559,20 @@ export class Server {
 
     // BEARER AUTHENTICATION
     /**
+     * Gets the plans available to the authenticated customer.
+     * @param bearer The bearer token of the customer.
+     * @returns The matching plans.
+     */
+    public async get_plans(bearer: string | undefined): Promise<Plan[]> {
+        // Get customer from bearer token
+        const customer = await this.tokenManager.getCustomerFromBearer(bearer);
+        
+        // Returns the available plans
+        return await customer.availablePlans();
+    }
+
+    // BEARER AUTHENTICATION
+    /**
      * Get the details of the customer based on the provided bearer token.
      * @param bearer The bearer token of the customer.
      * @returns The details of the customer.

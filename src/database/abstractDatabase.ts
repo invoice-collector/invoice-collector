@@ -3,6 +3,8 @@ import { User } from '../model/user';
 import { Credential, ModelInvoice } from '../model/credential';
 import { CollectorMemory } from '../model/collectorMemory';
 import { Callback } from '../model/callback';
+import { Plan } from '../model/plan';
+import { CustomerType } from '../model/customerType';
 
 
 
@@ -46,6 +48,15 @@ export abstract class AbstractDatabase {
      * @returns The value of the counter.
      */
     abstract getCounter(counterName: string): Promise<number>;
+
+    // PLAN
+
+    /**
+     * Gets the plans available for a customer type.
+     * @param customerType The customer type to match.
+     * @returns The matching plans.
+     */
+    abstract getPlans(customerType: CustomerType): Promise<Plan[]>;
 
     // CUSTOMER
 

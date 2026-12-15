@@ -11,6 +11,7 @@ import { ActionV2Factory } from '../model/actionV2Factory';
 import { Callback } from '../model/callback';
 import { StatusError } from '../error';
 import { Plan } from '../model/plan';
+import { CustomerType } from '../model/customerType';
 import { Bill } from '../model/bill';
 
 /**
@@ -33,6 +34,7 @@ function assertSafeMatcher(matcher: Record<string, unknown>): void {
 export class MongoDB extends AbstractDatabase {
 
     static COUNTER_COLLECTION = 'counters';
+    static PLAN_COLLECTION = 'plans';
     static CUSTOMER_COLLECTION = 'customers';
     static USER_COLLECTION = 'users';
     static CREDENTIAL_COLLECTION = 'credentials';
@@ -65,6 +67,7 @@ export class MongoDB extends AbstractDatabase {
 
             // Create collection if not existing
             await this.db.createCollection(MongoDB.COUNTER_COLLECTION);
+            await this.db.createCollection(MongoDB.PLAN_COLLECTION);
             await this.db.createCollection(MongoDB.CUSTOMER_COLLECTION);
             await this.db.createCollection(MongoDB.USER_COLLECTION);
             await this.db.createCollection(MongoDB.CREDENTIAL_COLLECTION);
@@ -142,6 +145,19 @@ export class MongoDB extends AbstractDatabase {
             throw new Error('Failed to get counter value');
         }
         return result.value;
+    }
+
+    // PLAN
+
+    /**
+     * @inheritdoc
+     */
+    async getPlans(customerType: CustomerType): Promise<Plan[]> {
+        const matcher = { customerType };
+        assertSafeMatcher(matcher);
+        const db = await this.ensureConnected();
+        const documents = await db.collection(MongoDB.PLAN_COLLECTION).find(matcher).toArray();
+        return documents.map(document => Plan.fromObject(document));
     }
 
     // CUSTOMER
