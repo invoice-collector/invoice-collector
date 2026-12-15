@@ -2,15 +2,15 @@
 import { SketchCollector } from '../../sketchCollector';
 import { CollectorCaptcha, CollectorState, CollectorType, CollectorAuthenticationMethod } from '../../abstractCollector';
 
-export class EbayFrCollector extends SketchCollector {
+export class DpdAtCollector extends SketchCollector {
 
     static CONFIG = {
-        id: 'ebay_fr',
-        name: 'ebay.fr',
-        description: 'i18n.collectors.ebay_fr.description',
+        id: 'dpd_at',
+        name: 'DPD (.at)',
+        description: 'i18n.collectors.dpd.description',
         version: '0',
-        website: 'https://www.ebay.fr/myb/Summary?MyeBay',
-        logo: 'https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/27352.jpg',
+        website: 'https://dpd.at',
+        logo: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/DPD_logo_(2015).svg',
         type: CollectorType.SKETCH,
         params: {
             email: {
@@ -26,16 +26,16 @@ export class EbayFrCollector extends SketchCollector {
                 mandatory: true,
             },
         },
-        loginUrl: 'https://www.ebay.fr/myb/Summary?MyeBay',
+        loginUrl: 'https://business.dpd.at/auth/login',
         captcha: CollectorCaptcha.NONE,
         authenticationMethod: CollectorAuthenticationMethod.ALL,
         state: CollectorState.PLANNED,
     };
 
     /**
-     * Constructs a new instance of the EbayFrCollector class.
+     * Constructs a new instance of the DpdAtCollector class.
      */
     constructor() {
-        super(EbayFrCollector.CONFIG);
+        super(DpdAtCollector.CONFIG);
     }
 }

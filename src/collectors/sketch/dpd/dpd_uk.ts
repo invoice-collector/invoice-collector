@@ -2,15 +2,15 @@
 import { SketchCollector } from '../../sketchCollector';
 import { CollectorCaptcha, CollectorState, CollectorType, CollectorAuthenticationMethod } from '../../abstractCollector';
 
-export class PierreFreyComCollector extends SketchCollector {
+export class DpdUkCollector extends SketchCollector {
 
     static CONFIG = {
-        id: 'pierre_frey_com',
-        name: 'Pierre Frey',
-        description: 'i18n.collectors.pierre_frey_com.description',
+        id: 'dpd_uk',
+        name: 'DPD (.co.uk)',
+        description: 'i18n.collectors.dpd.description',
         version: '0',
-        website: 'https://www.pierrefrey.com/',
-        logo: 'https://www.pierrefrey.com/images/logo-pierre-frey.svg',
+        website: 'https://dpd.co.uk',
+        logo: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/DPD_logo_(2015).svg',
         type: CollectorType.SKETCH,
         params: {
             email: {
@@ -26,16 +26,16 @@ export class PierreFreyComCollector extends SketchCollector {
                 mandatory: true,
             },
         },
-        loginUrl: 'https://www.pierrefrey.com/',
+        loginUrl: 'https://my.dpd.co.uk/logon',
         captcha: CollectorCaptcha.NONE,
         authenticationMethod: CollectorAuthenticationMethod.ALL,
         state: CollectorState.PLANNED,
     };
 
     /**
-     * Constructs a new instance of the PierreFreyComCollector class.
+     * Constructs a new instance of the DpdUkCollector class.
      */
     constructor() {
-        super(PierreFreyComCollector.CONFIG);
+        super(DpdUkCollector.CONFIG);
     }
 }

@@ -56,7 +56,7 @@ export class AmazonCollector extends LinearWebCollector {
                     "com.tr": "Turkey",
                     sa: "Saudi-Arabia",
                     ae: "United-Arab-Emirates",
-                    au: "Australia",
+                    "com.au": "Australia",
                     sg: "Singapore",
                     "com.br": "Brazil"
                 }
