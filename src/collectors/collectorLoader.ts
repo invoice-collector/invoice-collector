@@ -19,7 +19,7 @@ export class CollectorLoader {
         await this.loadFolders('provider', 'provider', filter, true);
         await this.loadFolders('core', 'core', filter, true);
         await this.loadFolders('community', 'community', filter, false);
-        await this.loadFolders('sketch', 'sketch', filter, true);
+        //await this.loadFolders('sketch', 'sketch', filter, true);
 
         //Order collectors by id
         CollectorLoader.collectors = new Map([...CollectorLoader.collectors.entries()]
