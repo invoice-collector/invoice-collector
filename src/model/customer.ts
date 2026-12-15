@@ -59,7 +59,7 @@ export class Customer {
     static DEFAULT_BEARER = '';
     static DEFAULT_SUBSCRIBED_COLLECTORS: string[] = [];
     static DEFAULT_IS_SUBSCRIBED_TO_ALL = true;
-    static DEFAULT_AUTHENTICATION_METHOD = CustomerAuthenticationMethod.INTERACTIVE_PREFERRED;
+    static DEFAULT_AUTHENTICATION_METHOD = CustomerAuthenticationMethod.SECRETS_ONLY;
     static DEFAULT_DISPLAY_SKETCH_COLLECTORS = true;
     static DEFAULT_MAX_DELAY_BETWEEN_COLLECT = 2592000000; // 30 days in milliseconds
     static DEFAULT_TYPE = CustomerType.COMPANY;
