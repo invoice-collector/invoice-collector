@@ -10,7 +10,7 @@ export class DpdAtCollector extends SketchCollector {
         description: 'i18n.collectors.dpd.description',
         version: '0',
         website: 'https://dpd.at',
-        logo: 'https://portal-ui-images.s3.eu-central-1.amazonaws.com/logo/120x120/391934.jpg',
+        logo: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/DPD_logo_(2015).svg',
         type: CollectorType.SKETCH,
         params: {
             email: {
