@@ -152,8 +152,8 @@ export class MongoDB extends AbstractDatabase {
     /**
      * @inheritdoc
      */
-    async getPlans(customerType: CustomerType): Promise<Plan[]> {
-        const matcher = { customerType };
+    async getPlans(type: CustomerType): Promise<Plan[]> {
+        const matcher = { type: type };
         assertSafeMatcher(matcher);
         const db = await this.ensureConnected();
         const documents = await db.collection(MongoDB.PLAN_COLLECTION).find(matcher).toArray();

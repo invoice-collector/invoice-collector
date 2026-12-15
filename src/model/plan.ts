@@ -27,7 +27,7 @@ export class Plan {
         return new Plan(
             obj.id,
             obj.name,
-            obj.customerType || CustomerType.COMPANY,
+            obj.type || CustomerType.COMPANY,
             obj.maxUsers,
             obj.maxCredentials,
             obj.maxInvoicesPerMonth,
@@ -47,7 +47,7 @@ export class Plan {
 
     id: string;
     name: string;
-    customerType: CustomerType;
+    type: CustomerType;
     maxUsers: number;
     maxCredentials: number;
     maxInvoicesPerMonth: number;
@@ -67,7 +67,7 @@ export class Plan {
      * Constructs a new Plan instance with the specified properties.
      * @param id The unique identifier for the plan.
      * @param name The name of the plan.
-     * @param customerType The customer type the plan applies to.
+     * @param type The customer type the plan applies to.
      * @param maxUsers The maximum number of users allowed for the plan.
      * @param maxCredentials The maximum number of credentials allowed for the plan.
      * @param maxInvoicesPerMonth The maximum number of invoices allowed per month for the plan.
@@ -86,7 +86,7 @@ export class Plan {
     constructor(
         id: string,
         name: string,
-        customerType: CustomerType,
+        type: CustomerType,
         maxUsers: number,
         maxCredentials: number,
         maxInvoicesPerMonth: number,
@@ -104,7 +104,7 @@ export class Plan {
     ) {
         this.id = id;
         this.name = name;
-        this.customerType = customerType;
+        this.type = type;
         this.maxUsers = maxUsers;
         this.maxCredentials = maxCredentials;
         this.maxInvoicesPerMonth = maxInvoicesPerMonth;
