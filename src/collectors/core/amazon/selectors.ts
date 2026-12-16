@@ -118,7 +118,7 @@ export const AmazonSelectors = {
     // DOCUMENTS PAGE
 
     CONTAINER_ORDER_LINK: {
-        selector: "a[href*='summary']",
+        selector: "a[href*='summary'], a[href*='printable']",
         info: 'order link',
     },
     CONTAINER_INVOICES: {
