@@ -12,6 +12,14 @@ Run from: `/Users/tuananh/dev/perso/Perso/invoice-collector`
 
 **Exit code:** 0 (success — no type errors)
 
+## Iteration 2 (review fixes)
+
+Fixes applied from `pennylane-review.json`:
+1. Added NaN guard after `parseInt(secretParams.supplier_id.value, 10)`: throws `Error` with the bad value in the message before any API call.
+2. Reverted `package-lock.json` to HEAD with `git checkout -- package-lock.json`.
+
+Re-verified: `npx tsc --noEmit` → exit code 0.
+
 ## What was implemented
 
 File: `src/integration/pennylaneIntegration.ts`

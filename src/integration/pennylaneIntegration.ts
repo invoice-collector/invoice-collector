@@ -74,6 +74,9 @@ export class PennylaneIntegration extends AbstractIntegration {
 
         const apiKey = secretParams.api_key.value;
         const supplierId = parseInt(secretParams.supplier_id.value, 10);
+        if (isNaN(supplierId)) {
+            throw new Error(`Pennylane: supplier_id must be a numeric ID, got: "${secretParams.supplier_id.value}"`);
+        }
 
         // Format invoice date as YYYY-MM-DD (required by Pennylane)
         const date = new Date(invoice.timestamp).toISOString().substring(0, 10);
