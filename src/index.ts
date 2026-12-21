@@ -576,7 +576,7 @@ app.post('/api/v1/reset', authRateLimiter, async (req, res) => {
 
 /**
  * @openapi
- * /plans:
+ * /customer/plans:
  *   get:
  *     tags: [Customer]
  *     summary: List available plans
@@ -614,7 +614,8 @@ app.post('/api/v1/reset', authRateLimiter, async (req, res) => {
 // BEARER AUTHENTICATION
 app.get('/api/v1/customer/plans', async (req, res) => {
     try {
-        console.log('GET /plans');
+        // Get available plans for the customer
+        console.log('GET /customer/plans');
         const response = await server.get_plans(req.headers.authorization);
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify(response));

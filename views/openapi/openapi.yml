@@ -1308,7 +1308,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/error"
-  /plans:
+  /customer/plans:
     get:
       tags:
         - Customer
