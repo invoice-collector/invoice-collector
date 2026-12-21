@@ -148,13 +148,7 @@ export abstract class AbstractBrowser {
       ];
     } else {
       // Default flags: https://github.com/GoogleChrome/chrome-launcher/blob/main/src/flags.ts
-      const flags = Launcher.defaultFlags();
-      // Add AutomationControlled to "disable-features" flag
-      const indexDisableFeatures = flags.findIndex((flag) => flag.startsWith('--disable-features'));
-      flags[indexDisableFeatures] = `${flags[indexDisableFeatures]},AutomationControlled`;
-      // Remove "disable-component-update" flag
-      const indexComponentUpdateFlag = flags.findIndex((flag) => flag.startsWith('--disable-component-update'));
-      flags.splice(indexComponentUpdateFlag, 1);
+      const flags = Launcher.defaultFlags().filter(flag => flag !== '--disable-component-update');
       chromeFlags = [
         ...flags,
         ...puppeteerConfig.args,

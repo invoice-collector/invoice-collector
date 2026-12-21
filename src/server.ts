@@ -5,7 +5,8 @@ import { SecretManagerFactory } from './secret_manager/secretManagerFactory';
 import { MissingField, MissingParams, StatusError } from './error';
 import { CollectorLoader } from './collectors/collectorLoader';
 import { User, UserStats } from './model/user';
-import { Customer, CustomerAuthenticationMethod, CustomerStats, CustomerType } from './model/customer';
+import { Customer, CustomerAuthenticationMethod, CustomerStats } from './model/customer';
+import { CustomerType } from './model/customerType';
 import { Credential } from './model/credential';
 import { CollectTask } from './tasks/collect/collectTask';
 import { AbstractCollector, CollectorState, CollectorType, Config } from './collectors/abstractCollector';
@@ -555,6 +556,20 @@ export class Server {
     }
 
     // ---------- CUSTOMER ENDPOINTS ----------
+
+    // BEARER AUTHENTICATION
+    /**
+     * Gets the plans available to the authenticated customer.
+     * @param bearer The bearer token of the customer.
+     * @returns The matching plans.
+     */
+    public async get_plans(bearer: string | undefined): Promise<Plan[]> {
+        // Get customer from bearer token
+        const customer = await this.tokenManager.getCustomerFromBearer(bearer);
+        
+        // Returns the available plans
+        return await customer.availablePlans();
+    }
 
     // BEARER AUTHENTICATION
     /**

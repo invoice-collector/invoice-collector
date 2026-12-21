@@ -8,17 +8,12 @@ import { Callback } from './callback';
 import { AllCustomerData } from '../database/abstractDatabase';
 import { Bill } from './bill';
 import { CollectorState } from '../collectors/abstractCollector';
+import { CustomerType } from './customerType';
 
 export enum Theme {
     DEFAULT = 'default',
     OCEAN = 'ocean',
     DARK = 'dark'
-}
-
-export enum CustomerType {
-    COMPANY = 'company',
-    SOFTWARE = 'software',
-    ACCOUNTING = 'accounting'
 }
 
 // Authentication method preferences a customer can choose
@@ -233,6 +228,14 @@ export class Customer {
         this.maxDelayBetweenCollect = maxDelayBetweenCollect;
         this.plan = plan;
         this.bills = bills;
+    }
+
+    /**
+     * Gets the available plans for the customer's type.
+     * @returns The matching plans.
+     */
+    async availablePlans(): Promise<Plan[]> {
+        return await DatabaseFactory.getDatabase().getPlans(this.type);
     }
 
     /**

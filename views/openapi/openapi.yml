@@ -226,6 +226,8 @@ components:
           type: string
           description: Name of the plan.
           example: Basic
+        customerType:
+          $ref: "#/components/schemas/customerType"
         maxUsers:
           type: number
           description: Maximum number of users allowed. If -1, no limit.
@@ -250,17 +252,33 @@ components:
           type: number
           description: Price per additional user in €.
           example: 2.99
+        pricePerActiveUser:
+          type: number
+          description: Price per active user in €.
+          example: 0
         pricePerCredential:
           type: number
           description: Price per additional credential in €.
+          example: 0
+        pricePerActiveCredential:
+          type: number
+          description: Price per active credential in €.
           example: 0
         pricePerInvoice:
           type: number
           description: Price per additional invoice in €.
           example: 1
-        pricePerCollector:
+        pricePerSubscribedCollector:
           type: number
-          description: Price per additional collector in €.
+          description: Price per subscribed collector in €.
+          example: 0
+        pricePerUsedCollector:
+          type: number
+          description: Price per used collector in €.
+          example: 0
+        pricePerActiveCollector:
+          type: number
+          description: Price per active collector in €.
           example: 0
         features:
           type: array
@@ -274,15 +292,20 @@ components:
       required:
         - id
         - name
+        - customerType
         - maxUsers
         - maxCredentials
         - maxInvoicesPerMonth
         - maxCollectors
         - priceBase
         - pricePerUser
+        - pricePerActiveUser
         - pricePerCredential
+        - pricePerActiveCredential
         - pricePerInvoice
-        - pricePerCollector
+        - pricePerSubscribedCollector
+        - pricePerUsedCollector
+        - pricePerActiveCollector
         - features
     userStats:
       type: object
@@ -1267,6 +1290,41 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/error"
+        "401":
+          description: Authentication error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/error"
+        "429":
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/error"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/error"
+  /customer/plans:
+    get:
+      tags:
+        - Customer
+      summary: List available plans
+      description: Returns plans available for the authenticated customer's type.
+      security:
+        - CustomerBearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/plan"
         "401":
           description: Authentication error
           content:

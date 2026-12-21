@@ -384,7 +384,6 @@ In every table of this section:
 
 ```ts
 interface SessionOptions {
-  disableCache: boolean;                 // true: equivalent of page.setCacheEnabled(false)
   blockImages: boolean;                  // true when config.loadImages === false
   blockImagesAllowUrlContains: string[]; // e.g. ["cloudflare.com"]: exceptions to image blocking
   viewport: { width: number; height: number };

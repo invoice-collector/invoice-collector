@@ -38,9 +38,6 @@ export class PuppeteerDriver extends AbstractDriver<PuppeteerElement> {
         this.page = page;
         this.proxy = proxy;
 
-        // Disable cache to always get fresh DOM content
-        await page.setCacheEnabled(false);
-
         // If must block images
         if (this.collector.config.loadImages === false) {
             await this.page.setRequestInterception(true);
@@ -69,8 +66,6 @@ export class PuppeteerDriver extends AbstractDriver<PuppeteerElement> {
                 }
                 this.page = buildPageWithCursor(newPage);
                 await this.page.bringToFront();
-                // Disable cache on new page
-                await this.page.setCacheEnabled(false);
                 // Resume the screencast on the new page
                 if (isScreencasting) {
                     await this.startScreenCast();

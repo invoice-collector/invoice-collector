@@ -134,7 +134,6 @@ export class ExtensionDriver extends AbstractDriver<ExtensionElement> {
         await this.transport.waitForConnection();
         this.proxy = proxy;
         this.sessionOptions = {
-            disableCache: true,
             blockImages: this.collector.config.loadImages === false,
             blockImagesAllowUrlContains: ['cloudflare.com'],
             viewport: { width: AbstractDriver.VIEWPORT_WIDTH, height: AbstractDriver.VIEWPORT_HEIGHT },
