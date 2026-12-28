@@ -1,5 +1,5 @@
 import { AbstractDriver } from './abstractDriver';
-import { PatchrightDriver } from './patchright/patchrightDriver';
+import { CamoucatDriver } from './camoucat/camoucatDriver';
 import { WebCollector } from '../collectors/webCollector';
 import { ExtensionDriver } from './extension/extensionDriver';
 import { ExtensionTransport } from './extension/extensionTransport';
@@ -20,6 +20,6 @@ export class DriverFactory {
         if (extensionTransport) {
             return new ExtensionDriver(collector, extensionTransport);
         }
-        return new PatchrightDriver(collector);
+        return new CamoucatDriver(collector);
     }
 }

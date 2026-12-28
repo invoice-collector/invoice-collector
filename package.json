@@ -19,6 +19,7 @@
   "dependencies": {
     "@bitwarden/sdk-napi": "^1.0.0",
     "axios": "^1.7.9",
+    "camoucat": "^0.5.12",
     "chrome-launcher": "^1.2.2",
     "cron": "^4.4.0",
     "date-fns": "^4.1.0",
@@ -34,6 +35,7 @@
     "mongodb": "^7.10.0",
     "patchright": "^1.66.1",
     "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.62.1",
     "rebrowser-puppeteer-core": "^25.14.101",
     "ts-node": "^10.9.2",
     "typescript": "^5.7.3",
