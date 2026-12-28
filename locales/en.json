@@ -5809,6 +5809,8 @@
   "i18n.collectors.opus_energy.description": "A UK-based business energy supplier offering electricity and gas solutions for companies.",
   "i18n.collectors.opustrustweb_bidfood.description": "OpusTrustWeb is an online ordering platform for Bidfood, a leading foodservice distributor in the UK.",
   "i18n.collectors.oracle_cloud.description": "A comprehensive cloud platform offering computing, storage, and database services for enterprises.",
+  "i18n.collectors.oracle_cloud.name": "Cloud Account Name",
+  "i18n.collectors.oracle_cloud.name.placeholder": "Your cloud account name is the account name you chose when you signed up. It is not your username or email.",
   "i18n.collectors.orange.description": "Orange is a French telecommunications company.",
   "i18n.collectors.orange.instructions": "Multi-factor authentication (MFA) is required to access your Orange invoices. Please enable MFA in your Orange account settings before adding this collector.",
   "i18n.collectors.orange.no_pro_contract": "You do not have any Orange Pro contract.",
