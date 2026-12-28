@@ -1,4 +1,4 @@
-import * as utils from '../../utils';
+import * as utils from '../../../utils';
 import { AbstractBrowser } from './abstractBrowser';
 import path from 'path';
 
