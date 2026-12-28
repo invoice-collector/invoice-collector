@@ -1,9 +1,9 @@
 import path from 'path';
 import puppeteer, { Browser, ConnectOptions, DownloadPolicy } from 'rebrowser-puppeteer-core';
 import * as ChromeLauncher from 'chrome-launcher';
-import { pageController, PageWithCursor } from '../puppeteer/pageController';
-import { Proxy } from '../../proxy/abstractProxy';
-import { AbstractDriver } from '../abstractDriver';
+import { pageController, PageWithCursor } from '../../puppeteer/pageController';
+import { Proxy } from '../../../proxy/abstractProxy';
+import { AbstractDriver } from '../../abstractDriver';
 
 let Xvfb;
 try {

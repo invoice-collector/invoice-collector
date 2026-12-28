@@ -1,8 +1,8 @@
 import { AbstractBrowser } from './abstractBrowser';
-import { PageWithCursor } from '../puppeteer/pageController';
+import { PageWithCursor } from '../../puppeteer/pageController';
 import { LocalBrowser } from './localBrowser';
 import { RemoteBrowser } from './remoteBrowser';
-import { Proxy } from '../../proxy/abstractProxy';
+import { Proxy } from '../../../proxy/abstractProxy';
 
 export class BrowserFactory {
 
