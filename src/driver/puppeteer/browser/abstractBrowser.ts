@@ -28,7 +28,7 @@ export interface Options {
 
 export abstract class AbstractBrowser {
 
-  static PARENT_DOWNLOAD_PATH = path.resolve(__dirname, '../../media/download');
+  static PARENT_DOWNLOAD_PATH = path.resolve(__dirname, '../../../../media/download');
   protected static instanceCounter = 0;
 
   /**
