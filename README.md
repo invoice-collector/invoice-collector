@@ -6,7 +6,7 @@
 
 # Invoice Collector
 
-Invoice Collector is a free Docker image designed to retrieve invoices and receipts from suppliers. It seamlessly connects to customer portals, APIs, and email inboxes to automatically gather invoices.
+Invoice Collector is a source-available Docker image, free for personal and internal use, designed to retrieve invoices and receipts from suppliers. It seamlessly connects to customer portals, APIs, and email inboxes to automatically gather invoices.
 
 <p align="center">
   <a href="https://app.invoice-collector.com/login" target="_blank">
@@ -44,6 +44,8 @@ sudo docker compose up -d
 There are two ways you can contribute to Invoice-Collector:
 - [Open a new issue to report a bug or request a new feature](https://github.com/invoice-collector/invoice-collector/issues/new/choose)
 - Create a new collector for the benefit of all
+
+Before contributing, please read [CONTRIBUTING.md](CONTRIBUTING.md) to understand the contribution terms.
 
 ## Developers
 
@@ -83,5 +85,18 @@ docker-compose -f docker-compose-debug.yml up --build
 ```
 
 You can then use the postman collection (_available soon_) to query the dev environment.
+
+## License
+
+Invoice Collector is **source-available**, not open source. The source code is publicly visible on GitHub, but it is released under a custom proprietary license (see [LICENSE](LICENSE)).
+
+In short:
+
+- ✅ **Free for personal and internal use** — you can use, evaluate, and test the software within your organization or for personal projects.
+- ❌ **No commercial use** — you may not sell, license, or monetize the software or its derivatives.
+- ❌ **No redistribution outside GitHub** — you may not distribute or share copies of the software (modified or otherwise) outside of the GitHub platform. Forks are permitted on GitHub for the purpose of submitting pull requests.
+- ⚠️ **Revocable** — the license may be terminated upon breach of its terms.
+
+For the full legal terms, see the [LICENSE](LICENSE) file. For contribution terms, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <!-- ## FAQ -->
